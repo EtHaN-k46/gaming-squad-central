@@ -1,129 +1,127 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUserRole } from '@/hooks/useUserRole';
 import { Navigate } from 'react-router-dom';
-import { Users, Calendar, Trophy, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Users, Calendar, Trophy, Settings, ClipboardCheck } from 'lucide-react';
+import LoadingScreen from '@/components/layout/LoadingScreen';
+import PageShell from '@/components/layout/PageShell';
+import { MVP_DIVISIONS } from '@/lib/divisions';
 
 const Dashboard = () => {
   const { user, loading: authLoading } = useAuth();
   const { role, loading: roleLoading } = useUserRole();
 
   if (authLoading || roleLoading) {
-    return (
-      <div className="min-h-screen bg-black pt-20 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
-      </div>
-    );
+    return <LoadingScreen label="Loading dashboard..." />;
   }
 
   if (!user) {
     return <Navigate to="/auth" replace />;
   }
 
+  const displayName = user.email?.split('@')[0] ?? 'Player';
+
   const quickActions = [
     {
-      title: 'View Calendar',
-      description: 'Check practice schedules and events',
+      title: 'Calendar',
+      description: 'Practice schedules and events in SAST',
       icon: Calendar,
       link: '/calendar',
-      color: 'from-blue-500 to-blue-600'
+      accent: '#DC2626',
     },
     {
-      title: 'Player Management',
-      description: 'Manage team rosters and players',
+      title: 'Attendance',
+      description: 'Check in and track event presence',
+      icon: ClipboardCheck,
+      link: '/attendance',
+      accent: '#DC2626',
+    },
+    {
+      title: 'Rosters',
+      description: 'Division teams and player assignments',
       icon: Users,
       link: '/players',
-      color: 'from-green-500 to-green-600',
-      adminOnly: true
+      accent: '#F97316',
+      adminOnly: true,
     },
     {
-      title: 'Game Divisions',
-      description: 'Browse all competitive divisions',
+      title: 'Divisions',
+      description: 'Valorant and Apex overview',
       icon: Trophy,
       link: '/games',
-      color: 'from-purple-500 to-purple-600'
+      accent: '#F97316',
     },
     {
-      title: 'Profile Settings',
-      description: 'Update your gaming profile',
+      title: 'Profile',
+      description: 'Account and vetting status',
       icon: Settings,
       link: '/profile',
-      color: 'from-red-500 to-red-600'
-    }
+      accent: '#52525B',
+    },
   ];
 
-  const visibleActions = quickActions.filter(action => 
-    !action.adminOnly || (role === 'admin' || role === 'division_head')
+  const visibleActions = quickActions.filter(
+    (action) => !action.adminOnly || role === 'admin' || role === 'division_head'
   );
 
   return (
-    <div className="min-h-screen bg-black pt-20">
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-white mb-6">
-              Welcome Back, <span className="text-red-500">{user.email?.split('@')[0]}</span>
-            </h1>
-            <p className="text-xl text-gray-400">
-              Ready to dominate the gaming arena? Here's your command center.
+    <PageShell
+      title={`Welcome back, ${displayName}`}
+      description="Your ops command center for schedules, attendance, and rosters."
+    >
+      {role && role !== 'user' && (
+        <div className="mb-8">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-line bg-brand-bedrock/80">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-ember shrink-0" aria-hidden />
+            <span className="brand-signal text-[11px] text-brand-loam capitalize">
+              {role.replace('_', ' ')}
+            </span>
+          </span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+        {visibleActions.map((action) => (
+          <Link
+            key={action.link}
+            to={action.link}
+            className="group ntg-surface-card p-6 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ember/50"
+          >
+            <div
+              className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+              style={{ backgroundColor: `${action.accent}20` }}
+            >
+              <action.icon className="w-5 h-5" style={{ color: action.accent }} />
+            </div>
+            <h2 className="text-lg font-semibold text-brand-ash mb-1">{action.title}</h2>
+            <p className="text-brand-dust text-sm leading-relaxed mb-3">{action.description}</p>
+            <span className="brand-signal text-brand-ember group-hover:text-brand-taproot transition-colors">
+              Open →
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="ntg-surface-card p-6">
+        <h2 className="brand-display text-xl font-bold text-brand-ash mb-6">Org snapshot</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <p className="brand-signal text-3xl font-bold text-brand-ash mb-1">
+              {MVP_DIVISIONS.length}
             </p>
+            <p className="text-brand-dust text-sm">Active divisions</p>
           </div>
-
-          {/* Role Badge */}
-          {role && role !== 'user' && (
-            <div className="flex justify-center mb-8">
-              <div className="bg-gradient-to-r from-red-600 to-orange-600 px-4 py-2 rounded-full">
-                <span className="text-white font-semibold capitalize">
-                  {role.replace('_', ' ')}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* Quick Actions Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {visibleActions.map((action, index) => (
-              <Link
-                key={index}
-                to={action.link}
-                className="group bg-gray-900/50 rounded-xl p-6 border border-gray-800 hover:border-red-600/50 transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-red-600/10"
-              >
-                <div className={`w-12 h-12 bg-gradient-to-r ${action.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <action.icon className="text-white" size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">{action.title}</h3>
-                <p className="text-gray-400 text-sm mb-4">{action.description}</p>
-                <span className="text-red-500 text-sm font-semibold group-hover:text-red-400 transition-colors">
-                  Access →
-                </span>
-              </Link>
-            ))}
+          <div>
+            <p className="brand-signal text-3xl font-bold text-brand-ash mb-1">SAST</p>
+            <p className="text-brand-dust text-sm">Schedule timezone</p>
           </div>
-
-          {/* Recent Activity Section */}
-          <div className="mt-12">
-            <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
-              <h2 className="text-2xl font-bold text-white mb-6">Quick Stats</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-red-500 mb-2">5</div>
-                  <p className="text-gray-400">Active Divisions</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-500 mb-2">12</div>
-                  <p className="text-gray-400">This Month's Events</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-500 mb-2">50+</div>
-                  <p className="text-gray-400">Active Players</p>
-                </div>
-              </div>
-            </div>
+          <div>
+            <p className="brand-signal text-3xl font-bold text-brand-ash mb-1">5 / 3</p>
+            <p className="text-brand-dust text-sm">Val / Apex roster presets</p>
           </div>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 };
 

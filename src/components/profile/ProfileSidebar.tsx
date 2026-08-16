@@ -32,28 +32,22 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
       : 'Not set';
 
   return (
-    <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800 sticky top-24">
+    <div className="ntg-surface-card p-6 sticky top-24">
       <div className="text-center mb-6">
         <AvatarUpload
           userId={userId}
           currentAvatarUrl={avatarUrl}
           onAvatarUpdate={onAvatarUpdate}
         />
-        {/* 
-          React automatically escapes text content, so even if username 
-          contains "<script>", it will be rendered as text, not executed.
-          This is the safe default rendering pattern.
-        */}
-        <h3 className="text-xl font-bold text-white mt-4">{displayName}</h3>
-        <p className="text-gray-400">{email}</p>
+        <h3 className="text-xl font-bold text-brand-ash mt-4">{displayName}</h3>
+        <p className="brand-signal text-brand-dust mt-1">{email}</p>
       </div>
 
       <div className="space-y-4">
         <div>
-          <h4 className="text-white font-semibold mb-2">Full Name</h4>
-          <div className="bg-gray-800/50 px-3 py-2 rounded-lg">
-            {/* Safe rendering - React escapes the content */}
-            <span className="text-gray-300">{fullName}</span>
+          <h4 className="text-brand-ash font-semibold mb-2">Full Name</h4>
+          <div className="bg-brand-stratum px-3 py-2 rounded-lg border border-brand-line">
+            <span className="text-brand-loam">{fullName}</span>
           </div>
         </div>
       </div>

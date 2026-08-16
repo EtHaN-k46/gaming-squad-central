@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useVettingStatus } from '@/hooks/useVettingStatus';
+import NotificationBanner from '@/components/NotificationBanner';
+import PageShell from '@/components/layout/PageShell';
+import LoadingScreen from '@/components/layout/LoadingScreen';
 import { ProfileForm } from '@/components/profile/ProfileForm';
 import { ProfileSidebar } from '@/components/profile/ProfileSidebar';
 import type { ProfileUpdateData } from '@/lib/validation/profile';
@@ -20,6 +24,22 @@ const Profile = () => {
   const { user, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { vettingStatus, isVetted } = useVettingStatus();
+  const redirectState = location.state as {
+    requiresVetting?: boolean;
+    from?: string;
+  } | null;
+
+  useEffect(() => {
+    if (redirectState?.requiresVetting && vettingStatus === 'pending') {
+      toast({
+        title: 'Vetting required',
+        description:
+          'Team tools are available after an admin approves your account. You can update your profile here.',
+      });
+    }
+  }, [redirectState?.requiresVetting, vettingStatus, toast]);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<ProfileData>({
     id: '',
@@ -92,11 +112,7 @@ const Profile = () => {
   };
 
   if (authLoading || loading) {
-    return (
-      <div className="min-h-screen bg-black pt-20 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
-      </div>
-    );
+    return <LoadingScreen label="Loading profile..." />;
   }
 
   if (!user) {
@@ -104,48 +120,54 @@ const Profile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-black pt-20">
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-white mb-6">
-              Player <span className="text-red-500">Profile</span>
-            </h1>
-            <p className="text-xl text-gray-400">Manage your gaming profile</p>
-          </div>
+    <PageShell title="Player profile" description="Manage your gaming profile and account details.">
+      {!isVetted && vettingStatus === 'pending' && (
+        <div className="mb-8 max-w-2xl">
+          <NotificationBanner
+            type="warning"
+            dismissible={false}
+            message="Your account is pending vetting. You can update your profile here until an admin approves you for team tools (calendar, attendance, rosters)."
+          />
+        </div>
+      )}
+      {!isVetted && vettingStatus === 'rejected' && (
+        <div className="mb-8 max-w-2xl">
+          <NotificationBanner
+            type="error"
+            dismissible={false}
+            message="Your application was not approved at this time. Contact a division head or admin if you believe this is an error."
+          />
+        </div>
+      )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Profile Summary Sidebar */}
-            <div className="lg:col-span-1">
-              <ProfileSidebar
-                userId={user.id}
-                email={user.email || ''}
-                username={profile.username}
-                firstName={profile.first_name}
-                lastName={profile.last_name}
-                avatarUrl={profile.avatar_url}
-                onAvatarUpdate={handleAvatarUpdate}
-              />
-            </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div className="lg:col-span-1">
+          <ProfileSidebar
+            userId={user.id}
+            email={user.email || ''}
+            username={profile.username}
+            firstName={profile.first_name}
+            lastName={profile.last_name}
+            avatarUrl={profile.avatar_url}
+            onAvatarUpdate={handleAvatarUpdate}
+          />
+        </div>
 
-            {/* Profile Form */}
-            <div className="lg:col-span-2">
-              <ProfileForm
-                userId={user.id}
-                initialData={{
-                  username: profile.username,
-                  first_name: profile.first_name,
-                  last_name: profile.last_name,
-                  bio: profile.bio,
-                  avatar_url: profile.avatar_url,
-                }}
-                onUpdate={handleProfileUpdate}
-              />
-            </div>
-          </div>
+        <div className="lg:col-span-2">
+          <ProfileForm
+            userId={user.id}
+            initialData={{
+              username: profile.username,
+              first_name: profile.first_name,
+              last_name: profile.last_name,
+              bio: profile.bio,
+              avatar_url: profile.avatar_url,
+            }}
+            onUpdate={handleProfileUpdate}
+          />
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 };
 
