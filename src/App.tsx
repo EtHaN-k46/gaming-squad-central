@@ -38,7 +38,7 @@ const AppRoutes = () => {
   const isDemo = location.pathname.startsWith("/demo");
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col">
+    <div className="min-h-screen bg-brand-soil flex flex-col">
       <Header />
       <main className="flex-1">
         <Routes>

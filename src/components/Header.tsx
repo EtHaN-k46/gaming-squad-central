@@ -12,6 +12,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+const LOGO = '/lovable-uploads/a1fca067-d591-4c53-9625-1589f2126a59.png';
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -59,22 +61,26 @@ const Header = () => {
 
   const linkClass = (path: string) =>
     `transition-colors duration-200 ${
-      isActive(path) ? 'text-red-600' : 'text-zinc-400 hover:text-zinc-50'
+      isActive(path) ? 'text-brand-ember' : 'text-brand-loam hover:text-brand-ash'
     }`;
 
   return (
     <header className="ntg-glass-nav sticky top-0 z-50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center space-x-2 shrink-0">
-            <div className="w-8 h-8 rounded-full flex items-center justify-center">
-              <img
-                src="/lovable-uploads/a1fca067-d591-4c53-9625-1589f2126a59.png"
-                alt="Nitara Gaming"
-                className="w-8 h-8 object-contain"
-              />
-            </div>
-            <span className="text-zinc-50 font-bold text-xl">Nitara Gaming</span>
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <img
+              src={LOGO}
+              alt="Nitara Gaming"
+              className="w-8 h-8 object-contain"
+            />
+            <span
+              className="flex items-center gap-2 font-display font-bold text-lg tracking-wide uppercase text-brand-ash"
+              aria-label="Nitara"
+            >
+              <span className="w-[2px] h-5 bg-brand-ember shrink-0" aria-hidden="true" />
+              NITARA
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
@@ -85,16 +91,16 @@ const Header = () => {
             ))}
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center space-x-1 text-zinc-400 hover:text-zinc-50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-sm">
+              <DropdownMenuTrigger className="flex items-center space-x-1 text-brand-loam hover:text-brand-ash transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ember rounded-sm">
                 <span>Games</span>
                 <ChevronDown size={16} />
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-zinc-900 border-zinc-800">
+              <DropdownMenuContent className="bg-brand-bedrock border-brand-line">
                 {gameRoutes.map((game) => (
                   <DropdownMenuItem key={game.path} asChild>
                     <Link
                       to={game.path}
-                      className="text-zinc-300 hover:text-zinc-50 hover:bg-zinc-800 focus:bg-zinc-800 focus:text-zinc-50"
+                      className="text-brand-loam hover:text-brand-ash hover:bg-brand-stratum focus:bg-brand-stratum focus:text-brand-ash"
                     >
                       {game.name}
                     </Link>
@@ -109,31 +115,28 @@ const Header = () => {
               <div className="flex items-center space-x-4">
                 <Link
                   to="/profile"
-                  className="flex items-center space-x-2 text-zinc-400 hover:text-zinc-50 transition-colors"
+                  className="flex items-center space-x-2 text-brand-loam hover:text-brand-ash transition-colors"
                 >
                   <User size={20} />
                   <span>Profile</span>
                 </Link>
                 <button
                   onClick={handleSignOut}
-                  className="flex items-center space-x-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-50 px-4 py-2 rounded-lg transition-all duration-200 active:scale-[0.98]"
+                  className="flex items-center space-x-2 bg-brand-stratum hover:bg-brand-line text-brand-ash px-4 py-2 rounded-lg transition-all duration-200 active:scale-[0.98]"
                 >
                   <LogOut size={16} />
                   <span>Sign Out</span>
                 </button>
               </div>
             ) : (
-              <Link
-                to="/auth"
-                className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg transition-all duration-200 hover:-translate-y-px active:scale-[0.98]"
-              >
+              <Link to="/auth" className="ntg-btn-primary px-4 py-2">
                 Sign In
               </Link>
             )}
           </div>
 
           <button
-            className="md:hidden text-zinc-400 hover:text-zinc-50"
+            className="md:hidden text-brand-loam hover:text-brand-ash"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
@@ -143,7 +146,7 @@ const Header = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-zinc-800">
+          <div className="md:hidden py-4 border-t border-brand-line">
             <nav className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <Link
@@ -156,13 +159,13 @@ const Header = () => {
                 </Link>
               ))}
 
-              <div className="border-t border-zinc-800 pt-4">
-                <span className="text-zinc-500 text-sm font-semibold mb-2 block">Games</span>
+              <div className="border-t border-brand-line pt-4">
+                <span className="brand-signal mb-2 block">Games</span>
                 {gameRoutes.map((game) => (
                   <Link
                     key={game.path}
                     to={game.path}
-                    className="text-zinc-400 hover:text-zinc-50 transition-colors duration-200 block py-1 pl-4"
+                    className="text-brand-loam hover:text-brand-ash transition-colors duration-200 block py-1 pl-4"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {game.name}
@@ -176,7 +179,7 @@ const Header = () => {
                     handleSignOut();
                     setIsMenuOpen(false);
                   }}
-                  className="bg-zinc-800 hover:bg-zinc-700 text-zinc-50 px-4 py-2 rounded-lg transition-colors duration-200 w-fit flex items-center space-x-2"
+                  className="bg-brand-stratum hover:bg-brand-line text-brand-ash px-4 py-2 rounded-lg transition-colors duration-200 w-fit flex items-center space-x-2"
                 >
                   <LogOut size={16} />
                   <span>Sign Out</span>
@@ -184,7 +187,7 @@ const Header = () => {
               ) : (
                 <Link
                   to="/auth"
-                  className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg transition-colors duration-200 w-fit"
+                  className="ntg-btn-primary px-4 py-2 w-fit"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Sign In

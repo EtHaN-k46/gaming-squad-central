@@ -18,6 +18,11 @@ export default {
 			}
 		},
     extend: {
+      fontFamily: {
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-gaming': 'var(--gradient-gaming)',
@@ -29,6 +34,18 @@ export default {
         '3xl': '0 35px 60px -12px rgba(0, 0, 0, 0.6)',
       },
       colors: {
+        brand: {
+          soil: 'var(--brand-soil)',
+          bedrock: 'var(--brand-bedrock)',
+          stratum: 'var(--brand-stratum)',
+          ember: 'var(--brand-ember)',
+          clay: 'var(--brand-clay)',
+          taproot: 'var(--brand-taproot)',
+          ash: 'var(--brand-ash)',
+          loam: 'var(--brand-loam)',
+          dust: 'var(--brand-dust)',
+          line: 'var(--brand-line)',
+        },
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
