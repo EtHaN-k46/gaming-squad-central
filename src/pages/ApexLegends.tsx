@@ -8,7 +8,6 @@ const ApexLegends = () => {
       gameName="Apex Legends"
       gameImage={division.image}
       gameDescription={division.description}
-      gameColor="from-orange-500 to-orange-600"
     />
   );
 };

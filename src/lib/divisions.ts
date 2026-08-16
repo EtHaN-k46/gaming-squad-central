@@ -4,6 +4,8 @@ export interface MvpDivision {
   slug: MvpDivisionSlug;
   name: string;
   path: string;
+  code: string;
+  format: string;
   colorHex: string;
   tailwindColorClass: string;
   defaultRosterSize: number;
@@ -17,23 +19,27 @@ export const MVP_DIVISIONS: readonly MvpDivision[] = [
     slug: 'valorant',
     name: 'Valorant',
     path: '/valorant',
+    code: 'NTA—VAL',
+    format: 'Tactical 5-stack · founding roster',
     colorHex: '#DC2626',
     tailwindColorClass: 'bg-red-600',
     defaultRosterSize: 5,
     image: '/lovable-uploads/b12a3836-2b91-4fc0-8005-d8887098ab08.png',
     description:
-      'Precision gunplay meets unique agent abilities. Lead your team to victory in this tactical FPS phenomenon.',
+      'Precision gunplay meets unique agent abilities. Tactical 5-stack discipline for coordinated team play.',
   },
   {
     slug: 'apex-legends',
     name: 'Apex Legends',
     path: '/apex-legends',
+    code: 'NTA—APX',
+    format: '3-squad rotation · battle royale',
     colorHex: '#F97316',
     tailwindColorClass: 'bg-orange-500',
     defaultRosterSize: 3,
     image: '/lovable-uploads/fb650a8f-2343-42cf-9d23-e8eb1e20780f.png',
     description:
-      'Battle royale at its finest. Join our elite squads and dominate the Apex Games with strategic gameplay and teamwork.',
+      'Battle royale at its finest. Three-squad rotation with strategic gameplay and coordinated team play.',
   },
 ] as const;
 

@@ -1,6 +1,21 @@
 import * as THREE from 'three';
-import type { WorldState } from '../chapters';
 import { WORLD_PARAMS } from './params';
+
+export interface WorldState {
+  valLight: number;
+  apexLight: number;
+  fogDensity: number;
+  gridIntensity: number;
+  particleRate: number;
+}
+
+export const HERO_WORLD_STATE: WorldState = {
+  valLight: 0.35,
+  apexLight: 0.1,
+  fogDensity: 0.035,
+  gridIntensity: 0.4,
+  particleRate: 0.45,
+};
 
 export interface WorldHandles {
   valLight: THREE.PointLight;

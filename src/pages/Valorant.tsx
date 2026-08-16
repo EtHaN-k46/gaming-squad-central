@@ -8,7 +8,6 @@ const Valorant = () => {
       gameName="Valorant"
       gameImage={division.image}
       gameDescription={division.description}
-      gameColor="from-red-600 to-red-500"
     />
   );
 };
