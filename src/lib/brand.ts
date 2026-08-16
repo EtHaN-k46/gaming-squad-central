@@ -22,7 +22,7 @@ export const BRAND = {
   },
   voice: {
     primaryCta: 'JOIN THE ROOTS',
-    secondaryCta: 'VIEW ROSTERS',
+    secondaryCta: 'VIEW BRANCHES',
     checkInChip: 'CHECK-IN OPEN · T−5',
     vettedChip: 'ROOTED · VETTED MEMBER',
   },

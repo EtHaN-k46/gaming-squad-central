@@ -53,18 +53,36 @@ const HeroCanvasScene = () => {
 
     let rafId = 0;
     let lastTime = performance.now();
-    let running = true;
+    let intersecting = true;
+    let running = document.visibilityState !== 'hidden';
     let drift = 0;
+
+    const syncRunning = () => {
+      const shouldRun = document.visibilityState !== 'hidden' && intersecting;
+      if (shouldRun && !running) {
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else if (!shouldRun) {
+        running = false;
+      }
+    };
 
     const onResize = () => setSize();
 
     const onVisibility = () => {
-      running = document.visibilityState !== 'hidden';
-      if (running) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(tick);
-      }
+      syncRunning();
     };
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        intersecting = entry.isIntersecting;
+        syncRunning();
+      },
+      { threshold: 0 }
+    );
+
+    intersectionObserver.observe(container);
 
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
@@ -89,7 +107,9 @@ const HeroCanvasScene = () => {
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      running = false;
       cancelAnimationFrame(rafId);
+      intersectionObserver.disconnect();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       worldHandles.dispose();

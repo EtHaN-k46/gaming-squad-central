@@ -123,7 +123,7 @@ const About = () => {
           {PILLARS.map((pillar, i) => (
             <Reveal key={pillar.id} delay={i * 0.05}>
               <div className="ntg-surface-card p-6 h-full">
-                <p className="brand-signal mb-3 text-brand-ember">{pillar.label}</p>
+                <p className="brand-signal mb-3 text-brand-loam">{pillar.label}</p>
                 <h3 className="font-display text-xl font-bold text-brand-ash mb-2">
                   {pillar.title}
                 </h3>

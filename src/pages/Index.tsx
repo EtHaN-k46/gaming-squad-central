@@ -75,7 +75,7 @@ const Index = () => {
     if (vettingStatus === 'rejected') {
       return { to: '/profile', label: 'View profile' };
     }
-    return { to: '/profile', label: 'Profile' };
+    return { to: '/profile', label: 'CHECK VETTING STATUS' };
   };
 
   const primary = primaryCta();

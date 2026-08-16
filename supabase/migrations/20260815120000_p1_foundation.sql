@@ -150,12 +150,17 @@ CREATE POLICY "Admins can update any profile"
   );
 
 -- Ops data: vetted users only (REQ-013, Grok REVIEW-GROK-P1)
+-- Drop legacy permissive SELECT policies (OR-combined with new policy if left in place)
+DROP POLICY IF EXISTS "Anyone can view events" ON public.events;
+DROP POLICY IF EXISTS "Everyone can view events" ON public.events;
 DROP POLICY IF EXISTS "Events are viewable by everyone" ON public.events;
 DROP POLICY IF EXISTS "Events viewable by authenticated" ON public.events;
 CREATE POLICY "Events viewable by vetted users"
   ON public.events FOR SELECT
   USING (auth.uid() IS NOT NULL AND public.is_vetted_user());
 
+DROP POLICY IF EXISTS "Anyone can view team members" ON public.team_members;
+DROP POLICY IF EXISTS "Everyone can view team members" ON public.team_members;
 DROP POLICY IF EXISTS "Team members are viewable by everyone" ON public.team_members;
 DROP POLICY IF EXISTS "Team members viewable by authenticated" ON public.team_members;
 CREATE POLICY "Team members viewable by vetted users"

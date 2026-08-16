@@ -39,7 +39,7 @@ export const MVP_DIVISIONS: readonly MvpDivision[] = [
     defaultRosterSize: 3,
     image: '/lovable-uploads/fb650a8f-2343-42cf-9d23-e8eb1e20780f.png',
     description:
-      'Battle royale at its finest. Three-squad rotation with strategic gameplay and coordinated team play.',
+      'Three-squad rotation. Coordinated drops, earned rings.',
   },
 ] as const;
 

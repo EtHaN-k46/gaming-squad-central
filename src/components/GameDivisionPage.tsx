@@ -59,27 +59,14 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
   const { isVetted, loading: vettingLoading } = useVettingStatus();
   const { toast } = useToast();
 
-  useEffect(() => {
-    if (vettingLoading) {
-      return;
-    }
-
-    if (user && isVetted) {
-      fetchData();
-      checkUserRole();
-    } else {
-      setTeamMembers([]);
-      setDivisionHead(null);
-      setIsAdmin(false);
-    }
-  }, [user, isVetted, vettingLoading, gameName]);
-
-  const fetchData = async () => {
+  const fetchData = async (isCancelled?: () => boolean) => {
     try {
       const { data: membersData } = await supabase
         .from('team_members')
         .select('*')
         .eq('division', gameName);
+
+      if (isCancelled?.()) return;
 
       if (membersData) {
         setTeamMembers(membersData);
@@ -91,6 +78,8 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
         .eq('division', gameName)
         .single();
 
+      if (isCancelled?.()) return;
+
       if (headData) {
         setDivisionHead(headData);
       }
@@ -101,6 +90,8 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
         .eq('division', gameName)
         .single();
 
+      if (isCancelled?.()) return;
+
       if (settingsData) {
         setTeamSettings({
           team1_name: settingsData.team1_name || 'Team 1',
@@ -110,9 +101,33 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
         });
       }
     } catch (error) {
-      console.error('Error fetching data:', error);
+      if (!isCancelled?.()) {
+        console.error('Error fetching data:', error);
+      }
     }
   };
+
+  useEffect(() => {
+    if (vettingLoading) {
+      return;
+    }
+
+    if (!user || !isVetted) {
+      setTeamMembers([]);
+      setDivisionHead(null);
+      setIsAdmin(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    void fetchData(() => cancelled);
+    void checkUserRole();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user, isVetted, vettingLoading, gameName]);
 
   const checkUserRole = async () => {
     if (!user) {
@@ -388,7 +403,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
             )}
           </div>
 
-          {isVetted && (
+          {user && isVetted && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
               {renderTeamCard(1)}
               {renderTeamCard(2)}
