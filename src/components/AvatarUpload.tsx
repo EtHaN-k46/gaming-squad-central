@@ -128,7 +128,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
   return (
     <div className="flex flex-col items-center space-y-4">
       <div className="relative group">
-        <Avatar className="h-32 w-32 border-4 border-gray-700">
+        <Avatar className="h-32 w-32 border-4 border-zinc-700">
           <AvatarImage 
             src={currentAvatarUrl} 
             alt="Profile picture"
@@ -151,7 +151,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
           disabled={uploading}
           variant="outline"
           size="sm"
-          className="text-white border-gray-600 hover:bg-gray-800"
+          className="text-white border-zinc-600 hover:bg-zinc-900"
         >
           {uploading ? (
             <>Uploading...</>
@@ -184,7 +184,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
         className="hidden"
       />
 
-      <p className="text-xs text-gray-400 text-center max-w-xs">
+      <p className="text-xs text-zinc-400 text-center max-w-xs">
         Upload a profile picture. Supported formats: JPEG, PNG, WebP. Max size: 5MB.
       </p>
     </div>

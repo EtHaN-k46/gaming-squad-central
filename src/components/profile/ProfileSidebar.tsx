@@ -32,7 +32,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
       : 'Not set';
 
   return (
-    <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800 sticky top-24">
+    <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800 sticky top-24">
       <div className="text-center mb-6">
         <AvatarUpload
           userId={userId}
@@ -45,15 +45,15 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           This is the safe default rendering pattern.
         */}
         <h3 className="text-xl font-bold text-white mt-4">{displayName}</h3>
-        <p className="text-gray-400">{email}</p>
+        <p className="text-zinc-400">{email}</p>
       </div>
 
       <div className="space-y-4">
         <div>
           <h4 className="text-white font-semibold mb-2">Full Name</h4>
-          <div className="bg-gray-800/50 px-3 py-2 rounded-lg">
+          <div className="bg-zinc-900/50 px-3 py-2 rounded-lg">
             {/* Safe rendering - React escapes the content */}
-            <span className="text-gray-300">{fullName}</span>
+            <span className="text-zinc-300">{fullName}</span>
           </div>
         </div>
       </div>

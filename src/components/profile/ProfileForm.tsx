@@ -137,15 +137,15 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Basic Information */}
-      <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+      <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
         <h3 className="text-xl font-bold text-white mb-6">Basic Information</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Username */}
           <div>
-            <label className="block text-gray-300 text-sm font-medium mb-2">
+            <label className="block text-zinc-300 text-sm font-medium mb-2">
               Username
-              <span className="text-gray-500 ml-2">
+              <span className="text-zinc-500 ml-2">
                 ({PROFILE_LIMITS.username.min}-{PROFILE_LIMITS.username.max} chars)
               </span>
             </label>
@@ -155,10 +155,10 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               value={formData.username}
               onChange={handleInputChange}
               onBlur={handleBlur}
-              className={`w-full bg-gray-800 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
+              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
                 errors.username
                   ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                  : 'border-gray-700 focus:border-red-500 focus:ring-red-500'
+                  : 'border-zinc-700 focus:border-red-500 focus:ring-red-500'
               }`}
               placeholder="Enter your username"
               maxLength={PROFILE_LIMITS.username.max}
@@ -172,22 +172,22 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
 
           {/* Email (read-only) */}
           <div>
-            <label className="block text-gray-300 text-sm font-medium mb-2">
+            <label className="block text-zinc-300 text-sm font-medium mb-2">
               Email
             </label>
             <input
               type="email"
               value={initialData.username ? '' : '(loading...)'}
               disabled
-              className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-gray-400 cursor-not-allowed"
+              className="w-full bg-zinc-900/50 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-400 cursor-not-allowed"
             />
           </div>
 
           {/* First Name */}
           <div>
-            <label className="block text-gray-300 text-sm font-medium mb-2">
+            <label className="block text-zinc-300 text-sm font-medium mb-2">
               First Name
-              <span className="text-gray-500 ml-2">
+              <span className="text-zinc-500 ml-2">
                 (max {PROFILE_LIMITS.firstName.max} chars)
               </span>
             </label>
@@ -197,10 +197,10 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               value={formData.first_name}
               onChange={handleInputChange}
               onBlur={handleBlur}
-              className={`w-full bg-gray-800 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
+              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
                 errors.first_name
                   ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                  : 'border-gray-700 focus:border-red-500 focus:ring-red-500'
+                  : 'border-zinc-700 focus:border-red-500 focus:ring-red-500'
               }`}
               placeholder="Enter your first name"
               maxLength={PROFILE_LIMITS.firstName.max}
@@ -212,9 +212,9 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
 
           {/* Last Name */}
           <div>
-            <label className="block text-gray-300 text-sm font-medium mb-2">
+            <label className="block text-zinc-300 text-sm font-medium mb-2">
               Last Name
-              <span className="text-gray-500 ml-2">
+              <span className="text-zinc-500 ml-2">
                 (max {PROFILE_LIMITS.lastName.max} chars)
               </span>
             </label>
@@ -224,10 +224,10 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
               value={formData.last_name}
               onChange={handleInputChange}
               onBlur={handleBlur}
-              className={`w-full bg-gray-800 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
+              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
                 errors.last_name
                   ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                  : 'border-gray-700 focus:border-red-500 focus:ring-red-500'
+                  : 'border-zinc-700 focus:border-red-500 focus:ring-red-500'
               }`}
               placeholder="Enter your last name"
               maxLength={PROFILE_LIMITS.lastName.max}
@@ -240,9 +240,9 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
 
         {/* Bio */}
         <div className="mt-6">
-          <label className="block text-gray-300 text-sm font-medium mb-2">
+          <label className="block text-zinc-300 text-sm font-medium mb-2">
             Bio
-            <span className="text-gray-500 ml-2">
+            <span className="text-zinc-500 ml-2">
               (max {PROFILE_LIMITS.bio.max} chars, plain text only)
             </span>
           </label>
@@ -252,10 +252,10 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
             onChange={handleInputChange}
             onBlur={handleBlur}
             rows={4}
-            className={`w-full bg-gray-800 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
+            className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 ${
               errors.bio
                 ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                : 'border-gray-700 focus:border-red-500 focus:ring-red-500'
+                : 'border-zinc-700 focus:border-red-500 focus:ring-red-500'
             }`}
             placeholder="Tell us about your gaming experience..."
             maxLength={PROFILE_LIMITS.bio.max}
@@ -266,7 +266,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
             ) : (
               <span />
             )}
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-zinc-500">
               {formData.bio.length}/{PROFILE_LIMITS.bio.max}
             </span>
           </div>

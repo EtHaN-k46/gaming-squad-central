@@ -381,14 +381,14 @@ const TeamManagement = () => {
     <div className="mt-8">
       {/* Admin Division Selector */}
       {role === 'admin' && (
-        <div className="mb-6 bg-gray-900/50 rounded-xl p-4 border border-gray-800">
-          <label className="block text-gray-300 text-sm font-medium mb-2">
+        <div className="mb-6 bg-zinc-900/50 rounded-xl p-4 border border-zinc-800">
+          <label className="block text-zinc-300 text-sm font-medium mb-2">
             Select Division to Manage
           </label>
           <select
             value={userDivision || ''}
             onChange={(e) => setUserDivision(e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+            className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
           >
             <option value="">Select a division...</option>
             {divisions.map((division) => (
@@ -424,9 +424,9 @@ const TeamManagement = () => {
       </div>
 
       {/* Team Members Display */}
-      <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+      <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
         {Object.keys(groupedMembers).length === 0 ? (
-          <p className="text-gray-400 text-center py-8">No team members added yet.</p>
+          <p className="text-zinc-400 text-center py-8">No team members added yet.</p>
         ) : (
           <div className="grid md:grid-cols-2 gap-6">
             {['Team 1', 'Team 2'].map((teamKey) => {
@@ -436,17 +436,17 @@ const TeamManagement = () => {
                 (teamSettings?.team2_max_players || 5);
               
               return (
-                <div key={teamKey} className="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
+                <div key={teamKey} className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="text-lg font-semibold text-white">{teamKey}</h4>
-                    <span className="text-sm text-gray-400">
+                    <span className="text-sm text-zinc-400">
                       {members.length}/{maxPlayers} players
                     </span>
                   </div>
                   
                   <div className="space-y-3">
                     {members.map((member) => (
-                      <div key={member.id} className="bg-gray-700/50 rounded-lg p-3 border border-gray-600">
+                      <div key={member.id} className="bg-zinc-800/50 rounded-lg p-3 border border-zinc-600">
                         <div className="flex justify-between items-start mb-2">
                           <div className="flex items-center">
                             {member.is_captain && (
@@ -457,7 +457,7 @@ const TeamManagement = () => {
                           <div className="flex space-x-1">
                             <button
                               onClick={() => handleEdit(member)}
-                              className="text-gray-400 hover:text-white p-1"
+                              className="text-zinc-400 hover:text-white p-1"
                             >
                               <Edit size={14} />
                             </button>
@@ -469,10 +469,10 @@ const TeamManagement = () => {
                             </button>
                           </div>
                         </div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-xs text-zinc-400">
                           Team: {member.team_name}
                         </div>
-                        <div className="text-sm text-gray-400 space-y-1 mt-2">
+                        <div className="text-sm text-zinc-400 space-y-1 mt-2">
                           {member.discord && <div>Discord: {member.discord}</div>}
                           {member.twitch && <div>Twitch: {member.twitch}</div>}
                           {member.twitter && <div>Twitter: {member.twitter}</div>}
@@ -483,7 +483,7 @@ const TeamManagement = () => {
                     ))}
                     
                     {members.length === 0 && (
-                      <div className="text-center text-gray-500 py-4">
+                      <div className="text-center text-zinc-500 py-4">
                         No players in {teamKey}
                       </div>
                     )}
@@ -498,14 +498,14 @@ const TeamManagement = () => {
       {/* Add/Edit Member Modal */}
       {isOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 rounded-xl p-6 w-full max-w-md border border-gray-800 max-h-[90vh] overflow-y-auto">
+          <div className="bg-zinc-900 rounded-xl p-6 w-full max-w-md border border-zinc-800 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-white">
                 {editingMember ? 'Edit Team Member' : 'Add Team Member'}
               </h2>
               <button
                 onClick={resetForm}
-                className="text-gray-400 hover:text-white"
+                className="text-zinc-400 hover:text-white"
               >
                 <X size={20} />
               </button>
@@ -513,14 +513,14 @@ const TeamManagement = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-gray-300 text-sm font-medium mb-2">
+                <label className="block text-zinc-300 text-sm font-medium mb-2">
                   Team Name
                 </label>
                 <input
                   type="text"
                   value={formData.team_name}
                   onChange={(e) => setFormData({ ...formData, team_name: SecurityValidator.sanitizeInput(e.target.value) })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                   placeholder="e.g., Alpha Squad, Team Red"
                   maxLength={100}
                   required
@@ -528,14 +528,14 @@ const TeamManagement = () => {
               </div>
 
               <div>
-                <label className="block text-gray-300 text-sm font-medium mb-2">
+                <label className="block text-zinc-300 text-sm font-medium mb-2">
                   Username
                 </label>
                 <input
                   type="text"
                   value={formData.username}
                   onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                   placeholder="Player username"
                   required
                 />
@@ -543,13 +543,13 @@ const TeamManagement = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-300 text-sm font-medium mb-2">
+                  <label className="block text-zinc-300 text-sm font-medium mb-2">
                     Team Number
                   </label>
                   <select
                     value={formData.team_number}
                     onChange={(e) => setFormData({ ...formData, team_number: parseInt(e.target.value) })}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                     required
                   >
                     <option value={1}>Team 1</option>
@@ -563,9 +563,9 @@ const TeamManagement = () => {
                     id="captain"
                     checked={formData.is_captain}
                     onChange={(e) => setFormData({ ...formData, is_captain: e.target.checked })}
-                    className="w-4 h-4 text-red-600 bg-gray-700 border-gray-600 rounded focus:ring-red-500"
+                    className="w-4 h-4 text-red-600 bg-zinc-800 border-zinc-600 rounded focus:ring-red-500"
                   />
-                  <label htmlFor="captain" className="text-gray-300 text-sm">
+                  <label htmlFor="captain" className="text-zinc-300 text-sm">
                     Team Captain
                   </label>
                 </div>
@@ -573,27 +573,27 @@ const TeamManagement = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-300 text-sm font-medium mb-2">
+                  <label className="block text-zinc-300 text-sm font-medium mb-2">
                     Discord
                   </label>
                   <input
                     type="text"
                     value={formData.discord}
                     onChange={(e) => setFormData({ ...formData, discord: e.target.value })}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                     placeholder="Discord#1234"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-gray-300 text-sm font-medium mb-2">
+                  <label className="block text-zinc-300 text-sm font-medium mb-2">
                     Twitch
                   </label>
                   <input
                     type="text"
                     value={formData.twitch}
                     onChange={(e) => setFormData({ ...formData, twitch: e.target.value })}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                     placeholder="twitch.tv/username"
                   />
                 </div>
@@ -601,41 +601,41 @@ const TeamManagement = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-300 text-sm font-medium mb-2">
+                  <label className="block text-zinc-300 text-sm font-medium mb-2">
                     Twitter
                   </label>
                   <input
                     type="text"
                     value={formData.twitter}
                     onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                     placeholder="@username"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-gray-300 text-sm font-medium mb-2">
+                  <label className="block text-zinc-300 text-sm font-medium mb-2">
                     YouTube
                   </label>
                   <input
                     type="text"
                     value={formData.youtube}
                     onChange={(e) => setFormData({ ...formData, youtube: e.target.value })}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                     placeholder="Channel Name"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-gray-300 text-sm font-medium mb-2">
+                <label className="block text-zinc-300 text-sm font-medium mb-2">
                   Instagram
                 </label>
                 <input
                   type="text"
                   value={formData.instagram}
                   onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                   placeholder="@username"
                 />
               </div>
@@ -644,7 +644,7 @@ const TeamManagement = () => {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded-lg transition-colors"
+                  className="flex-1 bg-zinc-800 hover:bg-zinc-600 text-white py-3 px-4 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
@@ -664,12 +664,12 @@ const TeamManagement = () => {
       {/* Team Settings Modal */}
       {isSettingsOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 rounded-xl p-6 w-full max-w-md border border-gray-800">
+          <div className="bg-zinc-900 rounded-xl p-6 w-full max-w-md border border-zinc-800">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-white">Team Settings</h2>
               <button
                 onClick={() => setIsSettingsOpen(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-zinc-400 hover:text-white"
               >
                 <X size={20} />
               </button>
@@ -677,7 +677,7 @@ const TeamManagement = () => {
 
             <form onSubmit={handleSettingsSubmit} className="space-y-4">
               <div>
-                <label className="block text-gray-300 text-sm font-medium mb-2">
+                <label className="block text-zinc-300 text-sm font-medium mb-2">
                   Team 1 Max Players
                 </label>
                 <input
@@ -686,13 +686,13 @@ const TeamManagement = () => {
                   max="10"
                   value={settingsData.team1_max_players}
                   onChange={(e) => setSettingsData({ ...settingsData, team1_max_players: parseInt(e.target.value) })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-gray-300 text-sm font-medium mb-2">
+                <label className="block text-zinc-300 text-sm font-medium mb-2">
                   Team 2 Max Players
                 </label>
                 <input
@@ -701,7 +701,7 @@ const TeamManagement = () => {
                   max="10"
                   value={settingsData.team2_max_players}
                   onChange={(e) => setSettingsData({ ...settingsData, team2_max_players: parseInt(e.target.value) })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
                   required
                 />
               </div>
@@ -710,7 +710,7 @@ const TeamManagement = () => {
                 <button
                   type="button"
                   onClick={() => setIsSettingsOpen(false)}
-                  className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded-lg transition-colors"
+                  className="flex-1 bg-zinc-800 hover:bg-zinc-600 text-white py-3 px-4 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>

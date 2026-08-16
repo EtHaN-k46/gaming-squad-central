@@ -148,11 +148,11 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
   if (!isAdmin) return null;
 
   if (loading) {
-    return <div className="text-gray-400">Loading division heads...</div>;
+    return <div className="text-zinc-400">Loading division heads...</div>;
   }
 
   return (
-    <div className="bg-gray-900/50 rounded-xl p-6 border border-gray-800 mt-8">
+    <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800 mt-8">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-xl font-bold text-white">Manage Division Heads</h3>
         {!isAddingNew && (
@@ -167,30 +167,30 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
       </div>
 
       {isAddingNew && (
-        <form onSubmit={handleSubmit} className="mb-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+        <form onSubmit={handleSubmit} className="mb-6 p-4 bg-zinc-900/50 rounded-lg border border-zinc-700">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="block text-gray-300 text-sm font-medium mb-2">
+              <label className="block text-zinc-300 text-sm font-medium mb-2">
                 User ID
               </label>
               <input
                 type="text"
                 value={formData.user_id}
                 onChange={(e) => setFormData({ ...formData, user_id: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none"
+                className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none"
                 placeholder="Enter user UUID"
                 required
                 disabled={!!editingId}
               />
             </div>
             <div>
-              <label className="block text-gray-300 text-sm font-medium mb-2">
+              <label className="block text-zinc-300 text-sm font-medium mb-2">
                 Division
               </label>
               <select
                 value={formData.division}
                 onChange={(e) => setFormData({ ...formData, division: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none"
+                className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none"
                 required
               >
                 <option value="">Select Division</option>
@@ -202,14 +202,14 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
               </select>
             </div>
             <div>
-              <label className="block text-gray-300 text-sm font-medium mb-2">
+              <label className="block text-zinc-300 text-sm font-medium mb-2">
                 Display Name
               </label>
               <input
                 type="text"
                 value={formData.display_name}
                 onChange={(e) => setFormData({ ...formData, display_name: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:border-red-500 focus:outline-none"
+                className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-white placeholder:text-zinc-600 focus:border-red-500 focus:outline-none"
                 placeholder="Enter display name"
                 required
               />
@@ -226,7 +226,7 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
             <button
               type="button"
               onClick={handleCancel}
-              className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg inline-flex items-center transition-colors"
+              className="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded-lg inline-flex items-center transition-colors"
             >
               <X size={16} className="mr-2" />
               Cancel
@@ -237,21 +237,21 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
 
       <div className="space-y-3">
         {divisionHeads.map((divisionHead) => (
-          <div key={divisionHead.id} className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-gray-700">
+          <div key={divisionHead.id} className="flex items-center justify-between p-4 bg-zinc-800/30 rounded-lg border border-zinc-700">
             <div>
               <h4 className="text-white font-medium">{divisionHead.display_name}</h4>
-              <p className="text-gray-400 text-sm">{divisionHead.division}</p>
+              <p className="text-zinc-400 text-sm">{divisionHead.division}</p>
             </div>
             <div className="flex space-x-2">
               <button
                 onClick={() => handleEdit(divisionHead)}
-                className="text-blue-400 hover:text-blue-300 p-2 hover:bg-gray-700 rounded transition-colors"
+                className="text-blue-400 hover:text-blue-300 p-2 hover:bg-zinc-800 rounded transition-colors"
               >
                 <Edit size={16} />
               </button>
               <button
                 onClick={() => handleDelete(divisionHead.id)}
-                className="text-red-400 hover:text-red-300 p-2 hover:bg-gray-700 rounded transition-colors"
+                className="text-red-400 hover:text-red-300 p-2 hover:bg-zinc-800 rounded transition-colors"
               >
                 <Trash2 size={16} />
               </button>
@@ -259,7 +259,7 @@ const DivisionHeadManager: React.FC<DivisionHeadManagerProps> = ({ isAdmin }) =>
           </div>
         ))}
         {divisionHeads.length === 0 && (
-          <div className="text-center text-gray-500 py-8">
+          <div className="text-center text-zinc-500 py-8">
             No division heads assigned yet.
           </div>
         )}

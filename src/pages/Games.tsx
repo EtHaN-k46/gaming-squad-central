@@ -1,7 +1,9 @@
-
-import React, { useState, useEffect } from 'react';
 import GameCard from '../components/GameCard';
+import LoadingScreen from '@/components/layout/LoadingScreen';
+import PageShell from '@/components/layout/PageShell';
 import { supabase } from '@/integrations/supabase/client';
+import { MVP_DIVISIONS, MVP_DIVISION_NAMES } from '@/lib/divisions';
+import { useEffect, useState } from 'react';
 
 interface TeamMember {
   id: string;
@@ -30,38 +32,12 @@ const Games = () => {
   const [teamSettings, setTeamSettings] = useState<TeamSettings[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const games = [
-    {
-      id: 'apex-legends',
-      name: 'Apex Legends',
-      image: '/lovable-uploads/fb650a8f-2343-42cf-9d23-e8eb1e20780f.png',
-      description: 'Battle royale at its finest. Join our elite squads and dominate the Apex Games with strategic gameplay and teamwork.'
-    },
-    {
-      id: 'siege-x',
-      name: 'Siege X',
-      image: '/lovable-uploads/f30ffafc-4de0-4575-b109-a1e02abc3444.png',
-      description: 'Tactical shooter excellence. Master the art of strategy and precision in intense 5v5 competitive matches.'
-    },
-    {
-      id: 'valorant',
-      name: 'Valorant',
-      image: '/lovable-uploads/b12a3836-2b91-4fc0-8005-d8887098ab08.png',
-      description: 'Precision gunplay meets unique agent abilities. Lead your team to victory in this tactical FPS phenomenon.'
-    },
-    {
-      id: 'call-of-duty',
-      name: 'Call of Duty',
-      image: '/lovable-uploads/e737d49c-ab99-40b7-b162-a5ec7017b87b.png',
-      description: 'Fast-paced action and competitive gameplay. Join the ranks of our professional COD division.'
-    },
-    {
-      id: 'call-of-duty-mobile',
-      name: 'Call of Duty Mobile',
-      image: '/lovable-uploads/e7daf921-22c2-4680-998a-589d56031b42.png',
-      description: 'Mobile gaming at its peak. Compete in tournaments and climb the rankings in COD Mobile.'
-    }
-  ];
+  const games = MVP_DIVISIONS.map((division) => ({
+    id: division.slug,
+    name: division.name,
+    image: division.image,
+    description: division.description,
+  }));
 
   useEffect(() => {
     fetchData();
@@ -77,7 +53,7 @@ const Games = () => {
 
       if (membersError) throw membersError;
 
-      const membersWithDefaults = (membersData || []).map(member => ({
+      const membersWithDefaults = (membersData || []).map((member) => ({
         ...member,
         team_number: member.team_number ?? 1,
         is_captain: member.is_captain ?? false,
@@ -94,18 +70,19 @@ const Games = () => {
       }
 
       const settings = settingsData || [];
-      const divisions = ['Apex Legends', 'Valorant', 'Call of Duty', 'Siege X', 'Call of Duty Mobile'];
-      const defaultSettings = divisions.map(division => {
-        const existingSetting = settings.find(s => s.division === division);
+      const defaultSettings = MVP_DIVISION_NAMES.map((division) => {
+        const existingSetting = settings.find((s) => s.division === division);
+        const mvpDivision = MVP_DIVISIONS.find((d) => d.name === division);
+        const defaultSize = mvpDivision?.defaultRosterSize ?? 5;
         return existingSetting || {
           division,
-          team1_max_players: 5,
-          team2_max_players: 5,
+          team1_max_players: defaultSize,
+          team2_max_players: defaultSize,
           team1_name: 'Team 1',
           team2_name: 'Team 2',
         };
       });
-      
+
       setTeamSettings(defaultSettings);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -114,54 +91,43 @@ const Games = () => {
     }
   };
 
-  const getPlayerCountForDivision = (divisionName: string) => {
-    return teamMembers.filter(member => member.division === divisionName).length;
-  };
+  const getPlayerCountForDivision = (divisionName: string) =>
+    teamMembers.filter((member) => member.division === divisionName).length;
 
   const getTeamSettingsForDivision = (divisionName: string) => {
-    return teamSettings.find(setting => setting.division === divisionName) || {
+    const mvpDivision = MVP_DIVISIONS.find((d) => d.name === divisionName);
+    const defaultSize = mvpDivision?.defaultRosterSize ?? 5;
+    return teamSettings.find((setting) => setting.division === divisionName) || {
       division: divisionName,
-      team1_max_players: 5,
-      team2_max_players: 5,
+      team1_max_players: defaultSize,
+      team2_max_players: defaultSize,
       team1_name: 'Team 1',
       team2_name: 'Team 2',
     };
   };
 
-  const gamesWithPlayerData = games.map(game => ({
+  const gamesWithPlayerData = games.map((game) => ({
     ...game,
     playerCount: getPlayerCountForDivision(game.name),
-    teamMembers: teamMembers,
-    teamSettings: getTeamSettingsForDivision(game.name)
+    teamMembers,
+    teamSettings: getTeamSettingsForDivision(game.name),
   }));
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-black pt-20 flex items-center justify-center">
-        <div className="text-white text-xl">Loading games...</div>
-      </div>
-    );
+    return <LoadingScreen label="Loading divisions..." />;
   }
 
   return (
-    <div className="min-h-screen bg-black pt-20">
-      <div className="container mx-auto px-4 py-12">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-white mb-6">
-            Our Game <span className="text-red-500">Divisions</span>
-          </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Explore our professional gaming divisions and join elite teams competing at the highest level.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {gamesWithPlayerData.map((game) => (
-            <GameCard key={game.id} {...game} />
-          ))}
-        </div>
+    <PageShell
+      title="Game divisions"
+      description="Valorant and Apex Legends are active for the current MVP season."
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
+        {gamesWithPlayerData.map((game) => (
+          <GameCard key={game.id} {...game} />
+        ))}
       </div>
-    </div>
+    </PageShell>
   );
 };
 

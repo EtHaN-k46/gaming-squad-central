@@ -256,7 +256,7 @@ const Players = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 pt-20 flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-gray-900 pt-20 flex items-center justify-center relative overflow-hidden">
         {/* Animated Background */}
         <div className="absolute w-96 h-96 bg-gradient-radial from-blue-500/10 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDuration: '3s' }} />
         <div className="absolute w-96 h-96 bg-gradient-radial from-red-500/10 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s', animationDelay: '1s' }} />
@@ -264,14 +264,14 @@ const Players = () => {
         <div className="text-center relative z-10">
           <div className="w-16 h-16 border-4 border-red-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <div className="text-white text-xl font-semibold animate-pulse">Loading Elite Players...</div>
-          <div className="text-gray-400 text-sm mt-2">Fetching team rosters</div>
+          <div className="text-zinc-400 text-sm mt-2">Fetching team rosters</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 pt-20 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-gray-900 pt-20 relative overflow-hidden">
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute w-96 h-96 bg-gradient-radial from-blue-500/5 to-transparent rounded-full blur-3xl -top-48 -left-48 animate-pulse" style={{ animationDuration: '4s' }} />
@@ -289,7 +289,7 @@ const Players = () => {
           <h1 className="text-6xl font-black text-white mb-6 animate-fade-in drop-shadow-2xl">
             Our <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">Elite Players</span>
           </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto animate-fade-in leading-relaxed" style={{ animationDelay: '0.2s' }}>
+          <p className="text-xl text-zinc-300 max-w-3xl mx-auto animate-fade-in leading-relaxed" style={{ animationDelay: '0.2s' }}>
             Meet the talented players across all our game divisions and competitive teams.
           </p>
         </div>
@@ -301,7 +301,7 @@ const Players = () => {
             className={`group px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 ${
               selectedDivision === 'all'
                 ? 'bg-gradient-to-r from-red-500 to-red-600 text-white shadow-xl shadow-red-500/25 scale-105'
-                : 'bg-gradient-to-r from-gray-800 to-gray-700 text-gray-300 hover:from-gray-700 hover:to-gray-600 border border-gray-600/50'
+                : 'bg-gradient-to-r from-zinc-900 to-zinc-800 text-zinc-300 hover:from-gray-700 hover:to-zinc-700 border border-zinc-600/50'
             }`}
           >
             <span className="relative z-10">All Divisions</span>
@@ -320,7 +320,7 @@ const Players = () => {
                 className={`group relative px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 overflow-hidden ${
                   isActive
                     ? `bg-gradient-to-r ${gameColor} text-white shadow-xl scale-105`
-                    : 'bg-gradient-to-r from-gray-800 to-gray-700 text-gray-300 hover:from-gray-700 hover:to-gray-600 border border-gray-600/50'
+                    : 'bg-gradient-to-r from-zinc-900 to-zinc-800 text-zinc-300 hover:from-gray-700 hover:to-zinc-700 border border-zinc-600/50'
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
@@ -354,7 +354,7 @@ const Players = () => {
                 style={{ animationDelay: `${divisionIndex * 0.1}s` }}
               >
                 <div className={`bg-gradient-to-r ${gameColors[division as keyof typeof gameColors]} rounded-2xl p-1 mb-8 shadow-2xl transition-all duration-500 hover:shadow-3xl`}>
-                  <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-8 relative overflow-hidden">
+                  <div className="bg-gradient-to-br from-zinc-900 to-zinc-900 rounded-xl p-8 relative overflow-hidden">
                     {/* Background Glow */}
                     <div className={`absolute inset-0 bg-gradient-to-r ${gameColors[division as keyof typeof gameColors]} opacity-5 blur-2xl`} />
                     
@@ -379,7 +379,7 @@ const Players = () => {
 
                       <div className="grid md:grid-cols-2 gap-8">
                         {/* Team 1 */}
-                        <div className="group bg-gradient-to-br from-gray-800/60 to-gray-700/40 rounded-2xl p-6 border border-gray-600/30 hover:border-gray-500/50 transition-all duration-300 hover:scale-[1.02] relative overflow-hidden">
+                        <div className="group bg-gradient-to-br from-zinc-900/60 to-zinc-800/40 rounded-2xl p-6 border border-zinc-600/30 hover:border-gray-500/50 transition-all duration-300 hover:scale-[1.02] relative overflow-hidden">
                           {/* Team Background Glow */}
                           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-transparent rounded-full blur-3xl" />
                           
@@ -393,10 +393,10 @@ const Players = () => {
                                 {settings.team1_name}
                               </h3>
                               <div className="flex flex-col items-end">
-                                <span className="text-gray-300 text-sm font-medium mb-1">
+                                <span className="text-zinc-300 text-sm font-medium mb-1">
                                   {team1.length}/{settings.team1_max_players} players
                                 </span>
-                                <div className="w-20 h-3 bg-gray-700 rounded-full overflow-hidden">
+                                <div className="w-20 h-3 bg-zinc-800 rounded-full overflow-hidden">
                                   <div 
                                     className={`h-full bg-gradient-to-r ${gameColors[division as keyof typeof gameColors]} transition-all duration-500`}
                                     style={{ width: `${(team1.length / settings.team1_max_players) * 100}%` }}
@@ -409,7 +409,7 @@ const Players = () => {
                               {team1.map((member, index) => (
                                 <div
                                   key={member.id}
-                                  className="bg-gradient-to-r from-gray-700/60 to-gray-600/40 rounded-xl p-5 hover:from-gray-600/60 hover:to-gray-500/40 transition-all duration-300 hover:scale-105 group/member border border-gray-600/30"
+                                  className="bg-gradient-to-r from-gray-700/60 to-zinc-700/40 rounded-xl p-5 hover:from-gray-600/60 hover:to-gray-500/40 transition-all duration-300 hover:scale-105 group/member border border-zinc-600/30"
                                   style={{ animationDelay: `${index * 0.05}s` }}
                                 >
                                   <div className="flex items-center justify-between mb-3">
@@ -445,7 +445,7 @@ const Players = () => {
                                               <Edit size={14} />
                                             </Button>
                                           </DialogTrigger>
-                                          <DialogContent className="bg-gray-900 border-gray-700">
+                                          <DialogContent className="bg-zinc-900 border-zinc-700">
                                             <DialogHeader>
                                               <DialogTitle className="text-white">Edit Player</DialogTitle>
                                             </DialogHeader>
@@ -456,7 +456,7 @@ const Players = () => {
                                                   id="edit-username"
                                                   value={editingPlayer?.username || ''}
                                                   onChange={(e) => setEditingPlayer(prev => prev ? {...prev, username: e.target.value} : null)}
-                                                  className="bg-gray-800 border-gray-600 text-white"
+                                                  className="bg-zinc-900 border-zinc-600 text-white"
                                                 />
                                               </div>
                                               <div className="grid grid-cols-2 gap-4">
@@ -466,7 +466,7 @@ const Players = () => {
                                                     id="edit-discord"
                                                     value={editingPlayer?.discord || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, discord: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Discord username"
                                                   />
                                                 </div>
@@ -476,7 +476,7 @@ const Players = () => {
                                                     id="edit-twitch"
                                                     value={editingPlayer?.twitch || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, twitch: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Twitch username"
                                                   />
                                                 </div>
@@ -486,7 +486,7 @@ const Players = () => {
                                                     id="edit-twitter"
                                                     value={editingPlayer?.twitter || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, twitter: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Twitter handle"
                                                   />
                                                 </div>
@@ -496,7 +496,7 @@ const Players = () => {
                                                     id="edit-youtube"
                                                     value={editingPlayer?.youtube || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, youtube: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="YouTube channel"
                                                   />
                                                 </div>
@@ -506,7 +506,7 @@ const Players = () => {
                                                     id="edit-instagram"
                                                     value={editingPlayer?.instagram || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, instagram: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Instagram handle"
                                                   />
                                                 </div>
@@ -527,7 +527,7 @@ const Players = () => {
                                                 <Button
                                                   variant="outline"
                                                   onClick={() => setEditingPlayer(null)}
-                                                  className="border-gray-600 text-gray-300"
+                                                  className="border-zinc-600 text-zinc-300"
                                                 >
                                                   Cancel
                                                 </Button>
@@ -578,34 +578,34 @@ const Players = () => {
                               ))}
                               
                               {team1.length === 0 && (
-                                <div className="text-center py-16 text-gray-500">
+                                <div className="text-center py-16 text-zinc-500">
                                   <div className="relative">
                                     <Users size={80} className="mx-auto mb-6 opacity-20" />
                                     <div className="absolute inset-0 flex items-center justify-center">
-                                      <div className="w-20 h-20 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                                      <div className="w-20 h-20 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
                                     </div>
                                   </div>
                                   <p className="text-lg font-semibold mb-2">No players assigned yet</p>
-                                  <p className="text-sm text-gray-600">Waiting for elite players to join {settings.team1_name}</p>
+                                  <p className="text-sm text-zinc-600">Waiting for elite players to join {settings.team1_name}</p>
                                 </div>
                               )}
                             </div>
 
                             {/* Add Player Button for Team 1 */}
                             {canEditDivision(division) && (
-                              <div className="mt-6 pt-6 border-t border-gray-600/30">
+                              <div className="mt-6 pt-6 border-t border-zinc-600/30">
                                 <Dialog open={isAddingPlayer?.division === division && isAddingPlayer?.team === 1} onOpenChange={(open) => !open && setIsAddingPlayer(null)}>
                                   <DialogTrigger asChild>
                                     <Button
                                       onClick={() => setIsAddingPlayer({division, team: 1})}
                                       variant="outline"
-                                      className="w-full border-gray-600/50 text-gray-300 hover:bg-gray-800/50 hover:text-white transition-all duration-300"
+                                      className="w-full border-zinc-600/50 text-zinc-300 hover:bg-zinc-900/50 hover:text-white transition-all duration-300"
                                     >
                                       <Plus size={16} className="mr-2" />
                                       Add Player to {settings.team1_name}
                                     </Button>
                                   </DialogTrigger>
-                                  <DialogContent className="bg-gray-900 border-gray-700">
+                                  <DialogContent className="bg-zinc-900 border-zinc-700">
                                     <DialogHeader>
                                       <DialogTitle className="text-white">Add Player to {settings.team1_name}</DialogTitle>
                                     </DialogHeader>
@@ -616,7 +616,7 @@ const Players = () => {
                                           id="username"
                                           value={newPlayerData.username}
                                           onChange={(e) => setNewPlayerData(prev => ({...prev, username: e.target.value}))}
-                                          className="bg-gray-800 border-gray-600 text-white"
+                                          className="bg-zinc-900 border-zinc-600 text-white"
                                           placeholder="Enter username"
                                         />
                                       </div>
@@ -627,7 +627,7 @@ const Players = () => {
                                             id="discord"
                                             value={newPlayerData.discord}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, discord: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Discord username"
                                           />
                                         </div>
@@ -637,7 +637,7 @@ const Players = () => {
                                             id="twitch"
                                             value={newPlayerData.twitch}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, twitch: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Twitch username"
                                           />
                                         </div>
@@ -647,7 +647,7 @@ const Players = () => {
                                             id="twitter"
                                             value={newPlayerData.twitter}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, twitter: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Twitter handle"
                                           />
                                         </div>
@@ -657,7 +657,7 @@ const Players = () => {
                                             id="youtube"
                                             value={newPlayerData.youtube}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, youtube: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="YouTube channel"
                                           />
                                         </div>
@@ -667,7 +667,7 @@ const Players = () => {
                                             id="instagram"
                                             value={newPlayerData.instagram}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, instagram: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Instagram handle"
                                           />
                                         </div>
@@ -692,7 +692,7 @@ const Players = () => {
                                         <Button
                                           variant="outline"
                                           onClick={() => setIsAddingPlayer(null)}
-                                          className="border-gray-600 text-gray-300"
+                                          className="border-zinc-600 text-zinc-300"
                                         >
                                           Cancel
                                         </Button>
@@ -706,7 +706,7 @@ const Players = () => {
                         </div>
 
                         {/* Team 2 */}
-                        <div className="group bg-gradient-to-br from-gray-800/60 to-gray-700/40 rounded-2xl p-6 border border-gray-600/30 hover:border-gray-500/50 transition-all duration-300 hover:scale-[1.02] relative overflow-hidden">
+                        <div className="group bg-gradient-to-br from-zinc-900/60 to-zinc-800/40 rounded-2xl p-6 border border-zinc-600/30 hover:border-gray-500/50 transition-all duration-300 hover:scale-[1.02] relative overflow-hidden">
                           {/* Team Background Glow */}
                           <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-purple-400/10 to-transparent rounded-full blur-3xl" />
                           
@@ -720,10 +720,10 @@ const Players = () => {
                                 {settings.team2_name}
                               </h3>
                               <div className="flex flex-col items-end">
-                                <span className="text-gray-300 text-sm font-medium mb-1">
+                                <span className="text-zinc-300 text-sm font-medium mb-1">
                                   {team2.length}/{settings.team2_max_players} players
                                 </span>
-                                <div className="w-20 h-3 bg-gray-700 rounded-full overflow-hidden">
+                                <div className="w-20 h-3 bg-zinc-800 rounded-full overflow-hidden">
                                   <div 
                                     className={`h-full bg-gradient-to-r ${gameColors[division as keyof typeof gameColors]} transition-all duration-500`}
                                     style={{ width: `${(team2.length / settings.team2_max_players) * 100}%` }}
@@ -736,7 +736,7 @@ const Players = () => {
                               {team2.map((member, index) => (
                                 <div
                                   key={member.id}
-                                  className="bg-gradient-to-r from-gray-700/60 to-gray-600/40 rounded-xl p-5 hover:from-gray-600/60 hover:to-gray-500/40 transition-all duration-300 hover:scale-105 group/member border border-gray-600/30"
+                                  className="bg-gradient-to-r from-gray-700/60 to-zinc-700/40 rounded-xl p-5 hover:from-gray-600/60 hover:to-gray-500/40 transition-all duration-300 hover:scale-105 group/member border border-zinc-600/30"
                                   style={{ animationDelay: `${index * 0.05}s` }}
                                 >
                                   <div className="flex items-center justify-between mb-3">
@@ -772,7 +772,7 @@ const Players = () => {
                                               <Edit size={14} />
                                             </Button>
                                           </DialogTrigger>
-                                          <DialogContent className="bg-gray-900 border-gray-700">
+                                          <DialogContent className="bg-zinc-900 border-zinc-700">
                                             <DialogHeader>
                                               <DialogTitle className="text-white">Edit Player</DialogTitle>
                                             </DialogHeader>
@@ -783,7 +783,7 @@ const Players = () => {
                                                   id="edit-username-2"
                                                   value={editingPlayer?.username || ''}
                                                   onChange={(e) => setEditingPlayer(prev => prev ? {...prev, username: e.target.value} : null)}
-                                                  className="bg-gray-800 border-gray-600 text-white"
+                                                  className="bg-zinc-900 border-zinc-600 text-white"
                                                 />
                                               </div>
                                               <div className="grid grid-cols-2 gap-4">
@@ -793,7 +793,7 @@ const Players = () => {
                                                     id="edit-discord-2"
                                                     value={editingPlayer?.discord || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, discord: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Discord username"
                                                   />
                                                 </div>
@@ -803,7 +803,7 @@ const Players = () => {
                                                     id="edit-twitch-2"
                                                     value={editingPlayer?.twitch || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, twitch: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Twitch username"
                                                   />
                                                 </div>
@@ -813,7 +813,7 @@ const Players = () => {
                                                     id="edit-twitter-2"
                                                     value={editingPlayer?.twitter || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, twitter: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Twitter handle"
                                                   />
                                                 </div>
@@ -823,7 +823,7 @@ const Players = () => {
                                                     id="edit-youtube-2"
                                                     value={editingPlayer?.youtube || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, youtube: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="YouTube channel"
                                                   />
                                                 </div>
@@ -833,7 +833,7 @@ const Players = () => {
                                                     id="edit-instagram-2"
                                                     value={editingPlayer?.instagram || ''}
                                                     onChange={(e) => setEditingPlayer(prev => prev ? {...prev, instagram: e.target.value} : null)}
-                                                    className="bg-gray-800 border-gray-600 text-white"
+                                                    className="bg-zinc-900 border-zinc-600 text-white"
                                                     placeholder="Instagram handle"
                                                   />
                                                 </div>
@@ -854,7 +854,7 @@ const Players = () => {
                                                 <Button
                                                   variant="outline"
                                                   onClick={() => setEditingPlayer(null)}
-                                                  className="border-gray-600 text-gray-300"
+                                                  className="border-zinc-600 text-zinc-300"
                                                 >
                                                   Cancel
                                                 </Button>
@@ -905,34 +905,34 @@ const Players = () => {
                               ))}
                               
                               {team2.length === 0 && (
-                                <div className="text-center py-16 text-gray-500">
+                                <div className="text-center py-16 text-zinc-500">
                                   <div className="relative">
                                     <Users size={80} className="mx-auto mb-6 opacity-20" />
                                     <div className="absolute inset-0 flex items-center justify-center">
-                                      <div className="w-20 h-20 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                                      <div className="w-20 h-20 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
                                     </div>
                                   </div>
                                   <p className="text-lg font-semibold mb-2">No players assigned yet</p>
-                                  <p className="text-sm text-gray-600">Waiting for elite players to join {settings.team2_name}</p>
+                                  <p className="text-sm text-zinc-600">Waiting for elite players to join {settings.team2_name}</p>
                                 </div>
                               )}
                             </div>
 
                             {/* Add Player Button for Team 2 */}
                             {canEditDivision(division) && (
-                              <div className="mt-6 pt-6 border-t border-gray-600/30">
+                              <div className="mt-6 pt-6 border-t border-zinc-600/30">
                                 <Dialog open={isAddingPlayer?.division === division && isAddingPlayer?.team === 2} onOpenChange={(open) => !open && setIsAddingPlayer(null)}>
                                   <DialogTrigger asChild>
                                     <Button
                                       onClick={() => setIsAddingPlayer({division, team: 2})}
                                       variant="outline"
-                                      className="w-full border-gray-600/50 text-gray-300 hover:bg-gray-800/50 hover:text-white transition-all duration-300"
+                                      className="w-full border-zinc-600/50 text-zinc-300 hover:bg-zinc-900/50 hover:text-white transition-all duration-300"
                                     >
                                       <Plus size={16} className="mr-2" />
                                       Add Player to {settings.team2_name}
                                     </Button>
                                   </DialogTrigger>
-                                  <DialogContent className="bg-gray-900 border-gray-700">
+                                  <DialogContent className="bg-zinc-900 border-zinc-700">
                                     <DialogHeader>
                                       <DialogTitle className="text-white">Add Player to {settings.team2_name}</DialogTitle>
                                     </DialogHeader>
@@ -943,7 +943,7 @@ const Players = () => {
                                           id="username-2"
                                           value={newPlayerData.username}
                                           onChange={(e) => setNewPlayerData(prev => ({...prev, username: e.target.value}))}
-                                          className="bg-gray-800 border-gray-600 text-white"
+                                          className="bg-zinc-900 border-zinc-600 text-white"
                                           placeholder="Enter username"
                                         />
                                       </div>
@@ -954,7 +954,7 @@ const Players = () => {
                                             id="discord-2"
                                             value={newPlayerData.discord}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, discord: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Discord username"
                                           />
                                         </div>
@@ -964,7 +964,7 @@ const Players = () => {
                                             id="twitch-2"
                                             value={newPlayerData.twitch}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, twitch: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Twitch username"
                                           />
                                         </div>
@@ -974,7 +974,7 @@ const Players = () => {
                                             id="twitter-2"
                                             value={newPlayerData.twitter}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, twitter: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Twitter handle"
                                           />
                                         </div>
@@ -984,7 +984,7 @@ const Players = () => {
                                             id="youtube-2"
                                             value={newPlayerData.youtube}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, youtube: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="YouTube channel"
                                           />
                                         </div>
@@ -994,7 +994,7 @@ const Players = () => {
                                             id="instagram-2"
                                             value={newPlayerData.instagram}
                                             onChange={(e) => setNewPlayerData(prev => ({...prev, instagram: e.target.value}))}
-                                            className="bg-gray-800 border-gray-600 text-white"
+                                            className="bg-zinc-900 border-zinc-600 text-white"
                                             placeholder="Instagram handle"
                                           />
                                         </div>
@@ -1019,7 +1019,7 @@ const Players = () => {
                                         <Button
                                           variant="outline"
                                           onClick={() => setIsAddingPlayer(null)}
-                                          className="border-gray-600 text-gray-300"
+                                          className="border-zinc-600 text-zinc-300"
                                         >
                                           Cancel
                                         </Button>
@@ -1041,30 +1041,30 @@ const Players = () => {
         </div>
 
         {getFilteredMembers().length === 0 && selectedDivision !== 'all' && (
-          <div className="text-center text-gray-400 py-20">
+          <div className="text-center text-zinc-400 py-20">
             <div className="relative">
               <Users size={96} className="mx-auto mb-6 opacity-20" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                <div className="w-24 h-24 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
               </div>
             </div>
             <h3 className="text-2xl font-bold mb-4">No Players in {selectedDivision}</h3>
             <p className="text-lg mb-2">This division doesn't have any players yet.</p>
-            <p className="text-gray-500">Check back later or contact division heads to add players.</p>
+            <p className="text-zinc-500">Check back later or contact division heads to add players.</p>
           </div>
         )}
 
         {teamMembers.length === 0 && selectedDivision === 'all' && (
-          <div className="text-center text-gray-400 py-20">
+          <div className="text-center text-zinc-400 py-20">
             <div className="relative">
               <Users size={96} className="mx-auto mb-6 opacity-20" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                <div className="w-24 h-24 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
               </div>
             </div>
             <h3 className="text-2xl font-bold mb-4">No Players Yet</h3>
             <p className="text-lg mb-2">Team members will appear here once they're added.</p>
-            <p className="text-gray-500">Division heads can add players from their respective game pages.</p>
+            <p className="text-zinc-500">Division heads can add players from their respective game pages.</p>
           </div>
         )}
       </div>

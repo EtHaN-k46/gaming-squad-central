@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Crown, Users, Edit2, Save, X, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useVettingStatus } from '@/hooks/useVettingStatus';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -52,12 +53,23 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
   const [newPlayerName, setNewPlayerName] = useState('');
   const [isAdmin, setIsAdmin] = useState(false);
   const { user } = useAuth();
+  const { isVetted, loading: vettingLoading } = useVettingStatus();
   const { toast } = useToast();
 
   useEffect(() => {
-    fetchData();
-    checkUserRole();
-  }, [user, gameName]);
+    if (vettingLoading) {
+      return;
+    }
+
+    if (user && isVetted) {
+      fetchData();
+      checkUserRole();
+    } else {
+      setTeamMembers([]);
+      setDivisionHead(null);
+      setIsAdmin(false);
+    }
+  }, [user, isVetted, vettingLoading, gameName]);
 
   const fetchData = async () => {
     try {
@@ -119,7 +131,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
         role.role === 'division_head' && role.division === gameName
       );
 
-      setIsAdmin(hasAdminRole || hasDivisionHeadRole);
+      setIsAdmin(isVetted && (hasAdminRole || hasDivisionHeadRole));
     } catch (error) {
       console.error('Error checking user role:', error);
       setIsAdmin(false);
@@ -187,7 +199,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
   const team2Members = teamMembers.filter(member => member.team_number === 2);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 pt-20 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-gray-900 pt-20 relative overflow-hidden">
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute w-96 h-96 bg-gradient-radial from-blue-500/10 to-transparent rounded-full blur-3xl -top-48 -left-48 animate-pulse" style={{ animationDuration: '4s' }} />
@@ -220,7 +232,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                 Elite Division
               </span>
             </h1>
-            <p className="text-xl text-gray-300 animate-fade-in leading-relaxed max-w-2xl" style={{ animationDelay: '0.4s' }}>
+            <p className="text-xl text-zinc-300 animate-fade-in leading-relaxed max-w-2xl" style={{ animationDelay: '0.4s' }}>
               {gameDescription}
             </p>
           </div>
@@ -233,7 +245,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
           <div className="mb-16">
             <div className="max-w-lg mx-auto group cursor-pointer">
               <div className={`bg-gradient-to-r ${gameColor} rounded-2xl p-1 shadow-2xl transition-all duration-500 hover:shadow-xl hover:scale-105 animate-scale-in`}>
-                <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-8 relative overflow-hidden">
+                <div className="bg-gradient-to-br from-zinc-900 to-zinc-900 rounded-xl p-8 relative overflow-hidden">
                   {/* Background Glow */}
                   <div className={`absolute inset-0 bg-gradient-to-r ${gameColor} opacity-10 blur-xl`} />
                   
@@ -250,12 +262,12 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                       <h4 className="text-xl font-bold text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-yellow-400 group-hover:to-orange-500 transition-all duration-300">
                         {divisionHead.display_name}
                       </h4>
-                      <p className="text-gray-400 text-sm tracking-wider">
+                      <p className="text-zinc-400 text-sm tracking-wider">
                         Leading the {gameName} Division
                       </p>
                       <div className="flex justify-center mt-4">
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r ${gameColor} text-white opacity-80`}>
-                          🏆 Elite Leader
+                          Division lead
                         </span>
                       </div>
                     </div>
@@ -271,13 +283,24 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-white mb-4">Team Roster</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full" />
+            {!user && (
+              <p className="text-zinc-400 mt-6 max-w-lg mx-auto">
+                Sign in to view the team roster after your account is approved.
+              </p>
+            )}
+            {user && !isVetted && (
+              <p className="text-zinc-400 mt-6 max-w-lg mx-auto">
+                Roster details are available to vetted members only. Complete your profile and wait for admin approval.
+              </p>
+            )}
           </div>
-          
+
+          {isVetted && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
             {/* Team 1 */}
             <div className="group">
               <div className={`bg-gradient-to-r ${gameColor} rounded-2xl p-1 shadow-2xl transition-all duration-500 hover:shadow-3xl hover:scale-[1.02] animate-slide-in-right`}>
-                <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-8 h-full relative overflow-hidden">
+                <div className="bg-gradient-to-br from-zinc-900 to-zinc-900 rounded-xl p-8 h-full relative overflow-hidden">
                   {/* Background Pattern */}
                   <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-3xl" />
                   
@@ -291,10 +314,10 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                         <h3 className="text-2xl font-bold text-white tracking-wide">{teamSettings.team1_name}</h3>
                       </div>
                       <div className="flex flex-col items-end">
-                        <span className="text-gray-400 text-sm font-medium">
+                        <span className="text-zinc-400 text-sm font-medium">
                           {team1Members.length}/{teamSettings.team1_max_players} Players
                         </span>
-                        <div className="w-16 h-2 bg-gray-700 rounded-full mt-1 overflow-hidden">
+                        <div className="w-16 h-2 bg-zinc-800 rounded-full mt-1 overflow-hidden">
                           <div 
                             className={`h-full bg-gradient-to-r ${gameColor} transition-all duration-500`}
                             style={{ width: `${(team1Members.length / teamSettings.team1_max_players) * 100}%` }}
@@ -305,7 +328,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
 
                     <div className="space-y-4 mb-6">
                       {team1Members.map((member, index) => (
-                        <div key={member.id} className="flex items-center justify-between bg-gradient-to-r from-gray-800/60 to-gray-700/40 rounded-xl p-4 group hover:from-gray-700/60 hover:to-gray-600/40 transition-all duration-300" style={{ animationDelay: `${index * 0.1}s` }}>
+                        <div key={member.id} className="flex items-center justify-between bg-gradient-to-r from-zinc-900/60 to-zinc-800/40 rounded-xl p-4 group hover:from-gray-700/60 hover:to-zinc-700/40 transition-all duration-300" style={{ animationDelay: `${index * 0.1}s` }}>
                           <div className="flex items-center space-x-3">
                             {member.is_captain && (
                               <div className="relative">
@@ -337,28 +360,28 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                       ))}
                       
                       {team1Members.length === 0 && (
-                        <div className="text-center py-12 text-gray-500">
+                        <div className="text-center py-12 text-zinc-500">
                           <div className="relative">
                             <Users size={64} className="mx-auto mb-4 opacity-30" />
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <div className="w-16 h-16 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                              <div className="w-16 h-16 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
                             </div>
                           </div>
                           <p className="text-lg font-medium">No players assigned yet</p>
-                          <p className="text-sm text-gray-600 mt-1">Waiting for elite players to join</p>
+                          <p className="text-sm text-zinc-600 mt-1">Waiting for elite players to join</p>
                         </div>
                       )}
                     </div>
 
                     {isAdmin && (
-                      <div className="border-t border-gray-700/50 pt-6 mt-6">
+                      <div className="border-t border-zinc-700/50 pt-6 mt-6">
                         {editingTeam === 1 ? (
                           <div className="flex space-x-3">
                             <Input
                               value={newPlayerName}
                               onChange={(e) => setNewPlayerName(e.target.value)}
                               placeholder="Enter player name"
-                              className="bg-gray-800/50 border-gray-600 text-white placeholder:text-gray-400"
+                              className="bg-zinc-900/50 border-zinc-600 text-white placeholder:text-zinc-400"
                               onKeyPress={(e) => e.key === 'Enter' && addPlayer(1)}
                             />
                             <Button
@@ -375,7 +398,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                               }}
                               variant="ghost"
                               size="sm"
-                              className="text-gray-400 hover:text-white"
+                              className="text-zinc-400 hover:text-white"
                             >
                               <X size={16} />
                             </Button>
@@ -385,7 +408,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                             onClick={() => setEditingTeam(1)}
                             variant="outline"
                             size="sm"
-                            className="w-full border-gray-600/50 text-gray-300 hover:bg-gray-800/50 hover:text-white transition-all duration-300"
+                            className="w-full border-zinc-600/50 text-zinc-300 hover:bg-zinc-900/50 hover:text-white transition-all duration-300"
                           >
                             <Plus size={16} className="mr-2" />
                             Add Elite Player
@@ -401,7 +424,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
             {/* Team 2 */}
             <div className="group">
               <div className={`bg-gradient-to-r ${gameColor} rounded-2xl p-1 shadow-2xl transition-all duration-500 hover:shadow-3xl hover:scale-[1.02] animate-slide-in-right`} style={{ animationDelay: '0.2s' }}>
-                <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-8 h-full relative overflow-hidden">
+                <div className="bg-gradient-to-br from-zinc-900 to-zinc-900 rounded-xl p-8 h-full relative overflow-hidden">
                   {/* Background Pattern */}
                   <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-3xl" />
                   
@@ -415,10 +438,10 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                         <h3 className="text-2xl font-bold text-white tracking-wide">{teamSettings.team2_name}</h3>
                       </div>
                       <div className="flex flex-col items-end">
-                        <span className="text-gray-400 text-sm font-medium">
+                        <span className="text-zinc-400 text-sm font-medium">
                           {team2Members.length}/{teamSettings.team2_max_players} Players
                         </span>
-                        <div className="w-16 h-2 bg-gray-700 rounded-full mt-1 overflow-hidden">
+                        <div className="w-16 h-2 bg-zinc-800 rounded-full mt-1 overflow-hidden">
                           <div 
                             className={`h-full bg-gradient-to-r ${gameColor} transition-all duration-500`}
                             style={{ width: `${(team2Members.length / teamSettings.team2_max_players) * 100}%` }}
@@ -429,7 +452,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
 
                     <div className="space-y-4 mb-6">
                       {team2Members.map((member, index) => (
-                        <div key={member.id} className="flex items-center justify-between bg-gradient-to-r from-gray-800/60 to-gray-700/40 rounded-xl p-4 group hover:from-gray-700/60 hover:to-gray-600/40 transition-all duration-300" style={{ animationDelay: `${index * 0.1}s` }}>
+                        <div key={member.id} className="flex items-center justify-between bg-gradient-to-r from-zinc-900/60 to-zinc-800/40 rounded-xl p-4 group hover:from-gray-700/60 hover:to-zinc-700/40 transition-all duration-300" style={{ animationDelay: `${index * 0.1}s` }}>
                           <div className="flex items-center space-x-3">
                             {member.is_captain && (
                               <div className="relative">
@@ -461,28 +484,28 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                       ))}
                       
                       {team2Members.length === 0 && (
-                        <div className="text-center py-12 text-gray-500">
+                        <div className="text-center py-12 text-zinc-500">
                           <div className="relative">
                             <Users size={64} className="mx-auto mb-4 opacity-30" />
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <div className="w-16 h-16 border-2 border-gray-600 border-dashed rounded-full animate-pulse" />
+                              <div className="w-16 h-16 border-2 border-zinc-600 border-dashed rounded-full animate-pulse" />
                             </div>
                           </div>
                           <p className="text-lg font-medium">No players assigned yet</p>
-                          <p className="text-sm text-gray-600 mt-1">Waiting for elite players to join</p>
+                          <p className="text-sm text-zinc-600 mt-1">Waiting for elite players to join</p>
                         </div>
                       )}
                     </div>
 
                     {isAdmin && (
-                      <div className="border-t border-gray-700/50 pt-6 mt-6">
+                      <div className="border-t border-zinc-700/50 pt-6 mt-6">
                         {editingTeam === 2 ? (
                           <div className="flex space-x-3">
                             <Input
                               value={newPlayerName}
                               onChange={(e) => setNewPlayerName(e.target.value)}
                               placeholder="Enter player name"
-                              className="bg-gray-800/50 border-gray-600 text-white placeholder:text-gray-400"
+                              className="bg-zinc-900/50 border-zinc-600 text-white placeholder:text-zinc-400"
                               onKeyPress={(e) => e.key === 'Enter' && addPlayer(2)}
                             />
                             <Button
@@ -499,7 +522,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                               }}
                               variant="ghost"
                               size="sm"
-                              className="text-gray-400 hover:text-white"
+                              className="text-zinc-400 hover:text-white"
                             >
                               <X size={16} />
                             </Button>
@@ -509,7 +532,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
                             onClick={() => setEditingTeam(2)}
                             variant="outline"
                             size="sm"
-                            className="w-full border-gray-600/50 text-gray-300 hover:bg-gray-800/50 hover:text-white transition-all duration-300"
+                            className="w-full border-zinc-600/50 text-zinc-300 hover:bg-zinc-900/50 hover:text-white transition-all duration-300"
                           >
                             <Plus size={16} className="mr-2" />
                             Add Elite Player
@@ -522,6 +545,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>

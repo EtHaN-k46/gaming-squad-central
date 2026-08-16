@@ -1,13 +1,13 @@
-
-import React from 'react';
 import GameDivisionPage from '@/components/GameDivisionPage';
+import { MVP_DIVISION_BY_SLUG } from '@/lib/divisions';
 
 const ApexLegends = () => {
+  const division = MVP_DIVISION_BY_SLUG['apex-legends'];
   return (
     <GameDivisionPage
       gameName="Apex Legends"
-      gameImage="/lovable-uploads/fb650a8f-2343-42cf-9d23-e8eb1e20780f.png"
-      gameDescription="Battle royale at its finest. Join our elite squads and dominate the Apex Games with strategic gameplay and teamwork."
+      gameImage={division.image}
+      gameDescription={division.description}
       gameColor="from-orange-500 to-orange-600"
     />
   );

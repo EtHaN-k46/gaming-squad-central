@@ -1,51 +1,37 @@
-
-import React from 'react';
-import { Users, Trophy, Star, Target } from 'lucide-react';
+import { MVP_DIVISIONS, ORG_TIMEZONE } from '@/lib/divisions';
 
 const StatsSection = () => {
+  const rosterPresets = MVP_DIVISIONS.map((d) => d.defaultRosterSize).join(' / ');
+
   const stats = [
     {
-      icon: Users,
-      number: "2.5",
-      suffix: "M",
-      label: "Million Fans worldwide and growing"
+      value: String(MVP_DIVISIONS.length),
+      label: 'MVP divisions',
+      detail: 'Valorant and Apex Legends',
     },
     {
-      icon: Target,
-      number: "20",
-      suffix: "+",
-      label: "Years of experience we have"
+      value: 'SAST',
+      label: 'Org timezone',
+      detail: ORG_TIMEZONE.replace('_', ' '),
     },
     {
-      icon: Trophy,
-      number: "52",
-      suffix: "+",
-      label: "Prestigious awards win by our team"
+      value: rosterPresets,
+      label: 'Roster presets',
+      detail: 'Val 5-player, Apex 3-player',
     },
-    {
-      icon: Star,
-      number: "40",
-      suffix: "+",
-      label: "Professional expert Gamers"
-    }
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-900 to-black">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center group">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-red-600/10 rounded-full mb-6 group-hover:bg-red-600/20 transition-colors duration-200">
-                <stat.icon className="w-8 h-8 text-red-500" />
+    <section className="py-16 border-y border-zinc-800/80 bg-zinc-900/40">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center md:text-left">
+              <div className="font-mono text-4xl md:text-5xl font-bold text-zinc-50 mb-2 tabular-nums">
+                {stat.value}
               </div>
-              <div className="text-5xl md:text-6xl font-bold text-white mb-2">
-                {stat.number}
-                <span className="text-red-500">{stat.suffix}</span>
-              </div>
-              <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
-                {stat.label}
-              </p>
+              <p className="text-zinc-50 font-semibold mb-1">{stat.label}</p>
+              <p className="text-zinc-500 text-sm leading-relaxed">{stat.detail}</p>
             </div>
           ))}
         </div>

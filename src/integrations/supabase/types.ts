@@ -99,6 +99,9 @@ export type Database = {
           last_name: string | null
           updated_at: string
           username: string | null
+          vetting_status: Database["public"]["Enums"]["vetting_status"]
+          vetted_at: string | null
+          vetted_by: string | null
         }
         Insert: {
           avatar_url?: string | null
@@ -109,6 +112,9 @@ export type Database = {
           last_name?: string | null
           updated_at?: string
           username?: string | null
+          vetting_status?: Database["public"]["Enums"]["vetting_status"]
+          vetted_at?: string | null
+          vetted_by?: string | null
         }
         Update: {
           avatar_url?: string | null
@@ -119,6 +125,72 @@ export type Database = {
           last_name?: string | null
           updated_at?: string
           username?: string | null
+          vetting_status?: Database["public"]["Enums"]["vetting_status"]
+          vetted_at?: string | null
+          vetted_by?: string | null
+        }
+        Relationships: []
+      }
+      divisions: {
+        Row: {
+          id: string
+          slug: string
+          display_name: string
+          color_hex: string
+          is_active: boolean
+          default_roster_size: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          slug: string
+          display_name: string
+          color_hex: string
+          is_active?: boolean
+          default_roster_size: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          slug?: string
+          display_name?: string
+          color_hex?: string
+          is_active?: boolean
+          default_roster_size?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      org_settings: {
+        Row: {
+          id: string
+          timezone: string
+          check_in_open_minutes: number
+          check_in_close_at_start: boolean
+          late_mark_start_minutes: number
+          late_mark_end_minutes: number
+          mia_default_at_event_end: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          timezone?: string
+          check_in_open_minutes?: number
+          check_in_close_at_start?: boolean
+          late_mark_start_minutes?: number
+          late_mark_end_minutes?: number
+          mia_default_at_event_end?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          timezone?: string
+          check_in_open_minutes?: number
+          check_in_close_at_start?: boolean
+          late_mark_start_minutes?: number
+          late_mark_end_minutes?: number
+          mia_default_at_event_end?: boolean
+          created_at?: string
         }
         Relationships: []
       }
@@ -309,7 +381,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      vetting_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never

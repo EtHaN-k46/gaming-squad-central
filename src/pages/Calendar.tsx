@@ -160,24 +160,24 @@ const Calendar = () => {
   const monthYear = currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   return (
-    <div className="min-h-screen bg-black pt-20">
+    <div className="min-h-screen bg-zinc-950 pt-20">
       <div className="container mx-auto px-4 py-12">
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-white mb-6">
             Practice <span className="text-red-500">Calendar</span>
           </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className="text-xl text-zinc-400 max-w-3xl mx-auto">
             Stay updated with all practice schedules and tournament dates across our game divisions.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto">
-          <div className="bg-gray-900/50 rounded-xl border border-gray-800 overflow-hidden">
+          <div className="bg-zinc-900/50 rounded-xl border border-zinc-800 overflow-hidden">
             {/* Calendar Header */}
-            <div className="bg-gray-800/50 p-6 flex items-center justify-between">
+            <div className="bg-zinc-900/50 p-6 flex items-center justify-between">
               <button
                 onClick={() => navigateMonth('prev')}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -186,7 +186,7 @@ const Calendar = () => {
               
               <button
                 onClick={() => navigateMonth('next')}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
               >
                 <ChevronRight size={20} />
               </button>
@@ -195,7 +195,7 @@ const Calendar = () => {
             {/* Calendar Grid */}
             <div className="p-6">
               {loading ? (
-                <div className="text-center text-gray-400 py-8">
+                <div className="text-center text-zinc-400 py-8">
                   Loading calendar events...
                 </div>
               ) : (
@@ -203,7 +203,7 @@ const Calendar = () => {
                   {/* Day headers */}
                   <div className="grid grid-cols-7 gap-2 mb-4">
                     {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                      <div key={day} className="text-center text-gray-400 font-semibold py-2">
+                      <div key={day} className="text-center text-zinc-400 font-semibold py-2">
                         {day}
                       </div>
                     ))}
@@ -225,8 +225,8 @@ const Calendar = () => {
                       return (
                         <div
                           key={day}
-                          className={`${dayEvents.length >= 2 ? 'min-h-40 max-h-56' : 'min-h-32 max-h-40'} p-2 border border-gray-700 rounded-lg hover:border-gray-600 transition-colors ${
-                            isToday ? 'bg-red-600/10 border-red-600/50' : 'bg-gray-800/30'
+                          className={`${dayEvents.length >= 2 ? 'min-h-40 max-h-56' : 'min-h-32 max-h-40'} p-2 border border-zinc-700 rounded-lg hover:border-zinc-600 transition-colors ${
+                            isToday ? 'bg-red-600/10 border-red-600/50' : 'bg-zinc-800/30'
                           }`}
                         >
                           <div className={`text-sm font-semibold mb-2 ${isToday ? 'text-red-500' : 'text-white'}`}>
@@ -237,7 +237,7 @@ const Calendar = () => {
                               <div
                                 key={eventIndex}
                                 className={`text-xs px-2 py-1 rounded text-white cursor-pointer hover:opacity-80 transition-opacity ${
-                                  gameColors[event.game as keyof typeof gameColors] || 'bg-gray-600'
+                                  gameColors[event.game as keyof typeof gameColors] || 'bg-zinc-600'
                                 } flex-shrink-0`}
                                 onClick={() => handleEventClick(event)}
                                 title={`${event.title} - ${formatTime(event.event_time)} ${event.division ? `(${event.division})` : ''}`}
@@ -269,13 +269,13 @@ const Calendar = () => {
           </div>
 
           {/* Legend */}
-          <div className="mt-8 bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+          <div className="mt-8 bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
             <h3 className="text-lg font-bold text-white mb-4">Game Legend</h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {Object.entries(gameColors).map(([game, color]) => (
                 <div key={game} className="flex items-center">
                   <div className={`w-4 h-4 rounded ${color} mr-2`}></div>
-                  <span className="text-gray-300 text-sm">{game}</span>
+                  <span className="text-zinc-300 text-sm">{game}</span>
                 </div>
               ))}
             </div>
@@ -294,7 +294,7 @@ const Calendar = () => {
 
           {user && !canManageEvents && (
             <div className="mt-6 text-center">
-              <p className="text-gray-400 text-sm">
+              <p className="text-zinc-400 text-sm">
                 Contact an admin or division head to add events to the calendar.
               </p>
             </div>

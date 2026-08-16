@@ -122,13 +122,13 @@ const TeamNameEditor: React.FC<TeamNameEditorProps> = ({ division, canEdit }) =>
   if (!canEdit && !settings) return null;
 
   return (
-    <div className="mb-4 p-4 bg-gray-800/30 rounded-lg border border-gray-700">
+    <div className="mb-4 p-4 bg-zinc-800/30 rounded-lg border border-zinc-700">
       <div className="flex items-center justify-between mb-3">
         <h4 className="text-white font-medium">Team Names</h4>
         {canEdit && !isEditing && (
           <button
             onClick={() => setIsEditing(true)}
-            className="text-blue-400 hover:text-blue-300 p-1 hover:bg-gray-700 rounded transition-colors"
+            className="text-blue-400 hover:text-blue-300 p-1 hover:bg-zinc-800 rounded transition-colors"
           >
             <Edit size={16} />
           </button>
@@ -139,26 +139,26 @@ const TeamNameEditor: React.FC<TeamNameEditorProps> = ({ division, canEdit }) =>
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-gray-300 text-xs font-medium mb-1">
+              <label className="block text-zinc-300 text-xs font-medium mb-1">
                 Team 1 Name
               </label>
               <input
                 type="text"
                 value={editData.team1_name}
                 onChange={(e) => setEditData({ ...editData, team1_name: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white text-sm focus:border-red-500 focus:outline-none"
+                className="w-full bg-zinc-900 border border-zinc-700 rounded px-3 py-2 text-white text-sm focus:border-red-500 focus:outline-none"
                 placeholder="Team 1"
               />
             </div>
             <div>
-              <label className="block text-gray-300 text-xs font-medium mb-1">
+              <label className="block text-zinc-300 text-xs font-medium mb-1">
                 Team 2 Name
               </label>
               <input
                 type="text"
                 value={editData.team2_name}
                 onChange={(e) => setEditData({ ...editData, team2_name: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white text-sm focus:border-red-500 focus:outline-none"
+                className="w-full bg-zinc-900 border border-zinc-700 rounded px-3 py-2 text-white text-sm focus:border-red-500 focus:outline-none"
                 placeholder="Team 2"
               />
             </div>
@@ -174,7 +174,7 @@ const TeamNameEditor: React.FC<TeamNameEditorProps> = ({ division, canEdit }) =>
             </button>
             <button
               onClick={handleCancel}
-              className="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1 rounded text-sm inline-flex items-center transition-colors"
+              className="bg-zinc-700 hover:bg-zinc-600 text-white px-3 py-1 rounded text-sm inline-flex items-center transition-colors"
             >
               <X size={12} className="mr-1" />
               Cancel
@@ -183,10 +183,10 @@ const TeamNameEditor: React.FC<TeamNameEditorProps> = ({ division, canEdit }) =>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="text-gray-300">
+          <div className="text-zinc-300">
             <span className="font-medium">{settings?.team1_name || 'Team 1'}</span>
           </div>
-          <div className="text-gray-300">
+          <div className="text-zinc-300">
             <span className="font-medium">{settings?.team2_name || 'Team 2'}</span>
           </div>
         </div>
