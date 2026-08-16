@@ -236,15 +236,15 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
       }
     }}>
       <DialogTrigger asChild>
-        <Button className="bg-red-600 hover:bg-red-700 text-white">
+        <Button className="ntg-btn-primary">
           <Plus className="w-4 h-4 mr-2" />
           Add Event
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] bg-zinc-900 border-zinc-700">
+      <DialogContent className="sm:max-w-[600px] bg-brand-bedrock border-brand-line">
         <DialogHeader>
           <DialogTitle className="text-white flex items-center">
-            <Calendar className="w-5 h-5 mr-2 text-red-500" />
+            <Calendar className="w-5 h-5 mr-2 text-brand-ember" />
             {editingEvent ? 'Edit Event' : 'Create New Event'}
           </DialogTitle>
         </DialogHeader>
@@ -257,7 +257,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Enter event title"
-              className="bg-zinc-900 border-zinc-600 text-white"
+              className="bg-zinc-900 border-brand-line text-white"
               maxLength={200}
               required
             />
@@ -270,7 +270,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Enter event description (optional)"
-              className="bg-zinc-900 border-zinc-600 text-white"
+              className="bg-zinc-900 border-brand-line text-white"
               maxLength={1000}
               rows={3}
             />
@@ -280,12 +280,12 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
             <div className="space-y-2">
               <Label htmlFor="game" className="text-white">Game *</Label>
               <Select value={game} onValueChange={setGame} required>
-                <SelectTrigger className="bg-zinc-900 border-zinc-600 text-white">
+                <SelectTrigger className="bg-brand-stratum border-brand-line text-brand-ash">
                   <SelectValue placeholder="Select a game" />
                 </SelectTrigger>
-                <SelectContent className="bg-zinc-900 border-zinc-600">
+                <SelectContent className="bg-brand-bedrock border-brand-line">
                   {games.map((gameOption) => (
-                    <SelectItem key={gameOption} value={gameOption} className="text-white hover:bg-zinc-800">
+                    <SelectItem key={gameOption} value={gameOption} className="text-white hover:bg-brand-stratum">
                       {gameOption}
                     </SelectItem>
                   ))}
@@ -296,12 +296,12 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
             <div className="space-y-2">
               <Label htmlFor="division" className="text-white">Division</Label>
               <Select value={division} onValueChange={setDivision}>
-                <SelectTrigger className="bg-zinc-900 border-zinc-600 text-white">
+                <SelectTrigger className="bg-brand-stratum border-brand-line text-brand-ash">
                   <SelectValue placeholder="Select division (optional)" />
                 </SelectTrigger>
-                <SelectContent className="bg-zinc-900 border-zinc-600">
+                <SelectContent className="bg-brand-bedrock border-brand-line">
                   {divisions.map((div) => (
-                    <SelectItem key={div} value={div} className="text-white hover:bg-zinc-800">
+                    <SelectItem key={div} value={div} className="text-white hover:bg-brand-stratum">
                       {div}
                     </SelectItem>
                   ))}
@@ -318,7 +318,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="bg-zinc-900 border-zinc-600 text-white"
+                className="bg-zinc-900 border-brand-line text-white"
                 required
               />
             </div>
@@ -330,7 +330,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
                 type="time"
                 value={eventTime}
                 onChange={(e) => setEventTime(e.target.value)}
-                className="bg-zinc-900 border-zinc-600 text-white"
+                className="bg-zinc-900 border-brand-line text-white"
                 required
               />
             </div>
@@ -355,12 +355,12 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
                   value={recurrenceDay?.toString() || ''} 
                   onValueChange={(value) => setRecurrenceDay(parseInt(value))}
                 >
-                  <SelectTrigger className="bg-zinc-900 border-zinc-600 text-white">
+                  <SelectTrigger className="bg-brand-stratum border-brand-line text-brand-ash">
                     <SelectValue placeholder="Select day of the week" />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-900 border-zinc-600">
+                  <SelectContent className="bg-brand-bedrock border-brand-line">
                     {weekDays.map((day) => (
-                      <SelectItem key={day.value} value={day.value.toString()} className="text-white hover:bg-zinc-800">
+                      <SelectItem key={day.value} value={day.value.toString()} className="text-white hover:bg-brand-stratum">
                         {day.label}
                       </SelectItem>
                     ))}
@@ -375,14 +375,14 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onEventAdded, editingEv
               type="button"
               variant="outline"
               onClick={handleCancel}
-              className="border-zinc-600 text-zinc-300 hover:bg-zinc-900"
+              className="border-brand-line text-brand-loam hover:bg-brand-bedrock"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={loading}
-              className="bg-red-600 hover:bg-red-700 text-white"
+              className="ntg-btn-primary"
             >
               {loading ? (editingEvent ? 'Updating...' : 'Creating...') : (editingEvent ? 'Update Event' : 'Create Event')}
             </Button>

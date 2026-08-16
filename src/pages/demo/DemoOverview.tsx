@@ -47,7 +47,7 @@ const DemoOverview = () => {
     <div>
       <section
         ref={heroRef}
-        className="relative overflow-hidden rounded-2xl border border-zinc-800 mb-12"
+        className="relative overflow-hidden rounded-2xl border border-brand-line mb-12 bg-brand-bedrock"
       >
         <div
           className="absolute inset-0 opacity-30 pointer-events-none rounded-2xl"
@@ -58,14 +58,14 @@ const DemoOverview = () => {
         />
         <div className="relative p-8 md:p-12">
           <div className="demo-hero-line mb-3">
-            <span className="text-red-500 text-sm font-semibold tracking-wide uppercase">
+            <span className="brand-signal text-brand-ember text-sm tracking-wide uppercase">
               NTG Ops HQ Preview
             </span>
           </div>
-          <h1 className="demo-hero-line text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-3xl mb-5">
+          <h1 className="demo-hero-line brand-display text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-3xl mb-5 text-brand-ash">
             Everything your squad runs on, in one view
           </h1>
-          <p className="demo-hero-line text-zinc-400 text-lg max-w-2xl mb-8 leading-relaxed">
+          <p className="demo-hero-line text-brand-loam text-lg max-w-2xl mb-8 leading-relaxed">
             Open each ops surface in its own detailed preview. Schedule, rosters,
             attendance, and vetting for Valorant and Apex in SAST.
           </p>
@@ -79,10 +79,10 @@ const DemoOverview = () => {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="demo-hero-stat rounded-xl border border-zinc-800 bg-zinc-900/60 p-4"
+                className="demo-hero-stat ntg-surface-card p-4"
               >
-                <p className="text-zinc-500 text-xs mb-1">{stat.label}</p>
-                <p className="text-3xl font-bold font-mono text-zinc-50">
+                <p className="brand-signal text-brand-dust mb-1">{stat.label}</p>
+                <p className="brand-signal text-3xl font-bold text-brand-ash">
                   <CountUp value={stat.value} suffix={stat.suffix ?? ''} />
                 </p>
               </div>
@@ -92,8 +92,8 @@ const DemoOverview = () => {
       </section>
 
       <Reveal>
-        <h2 className="text-2xl font-bold mb-2">Explore each surface</h2>
-        <p className="text-zinc-400 mb-8 max-w-2xl">
+        <h2 className="brand-display text-2xl font-bold mb-2 text-brand-ash">Explore each surface</h2>
+        <p className="text-brand-loam mb-8 max-w-2xl">
           Each section is a full page with interactive filters and detail panels.
         </p>
       </Reveal>
@@ -103,20 +103,20 @@ const DemoOverview = () => {
           <Reveal key={section.path} delay={i * 0.06}>
             <Link
               to={section.path}
-              className="group block p-6 rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-red-600/40 hover:bg-zinc-900/80 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50"
+              className="group block p-6 rounded-2xl border border-brand-line bg-brand-bedrock/40 hover:border-brand-ember/40 hover:bg-brand-bedrock/80 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ember/50"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/15 flex items-center justify-center">
-                    <section.icon className="w-5 h-5 text-red-500" aria-hidden />
+                  <div className="w-10 h-10 rounded-lg bg-brand-ember/15 flex items-center justify-center">
+                    <section.icon className="w-5 h-5 text-brand-ember" aria-hidden />
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">{section.label}</h3>
-                    <p className="text-zinc-500 text-sm">{section.description}</p>
+                    <p className="text-brand-dust text-sm">{section.description}</p>
                   </div>
                 </div>
                 <ChevronRight
-                  className="w-5 h-5 text-zinc-600 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all"
+                  className="w-5 h-5 text-brand-dust group-hover:text-brand-ember group-hover:translate-x-0.5 transition-all"
                   aria-hidden
                 />
               </div>

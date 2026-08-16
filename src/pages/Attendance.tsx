@@ -264,8 +264,8 @@ const Attendance = () => {
 
   if (authLoading || roleLoading) {
     return (
-      <div className="min-h-screen bg-zinc-950 pt-20 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
+      <div className="min-h-screen bg-brand-soil pt-20 flex items-center justify-center">
+        <p className="brand-signal text-brand-loam">Loading...</p>
       </div>
     );
   }
@@ -279,90 +279,91 @@ const Attendance = () => {
   const myAttendanceRate = sessions.length > 0 ? Math.round((myAttendanceCount / sessions.length) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-zinc-950 pt-20">
+    <div className="min-h-screen bg-brand-soil pt-20">
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10">
             <div>
-              <h1 className="text-4xl font-bold text-white mb-2">Training Attendance</h1>
-              <p className="text-zinc-400">Track your training sessions and attendance</p>
+              <p className="brand-signal text-brand-dust mb-2">ATTENDANCE · SAST</p>
+              <h1 className="brand-display text-4xl font-bold text-brand-ash mb-2">Training attendance</h1>
+              <p className="text-brand-loam">Track your training sessions and attendance</p>
             </div>
             {isLeader && (
               <Dialog open={createOpen} onOpenChange={setCreateOpen}>
                 <DialogTrigger asChild>
-                  <Button className="bg-red-600 hover:bg-red-700 text-white mt-4 md:mt-0">
+                  <Button className="ntg-btn-primary mt-4 md:mt-0">
                     <Plus className="w-4 h-4 mr-2" />
                     Create Training Session
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-[500px] bg-zinc-900 border-zinc-700">
+                <DialogContent className="sm:max-w-[500px] bg-brand-bedrock border-brand-line">
                   <DialogHeader>
-                    <DialogTitle className="text-white">Create Training Session</DialogTitle>
+                    <DialogTitle className="text-brand-ash brand-display">Create Training Session</DialogTitle>
                   </DialogHeader>
                   <form onSubmit={handleCreateSession} className="space-y-4">
                     <div>
-                      <Label className="text-white">Title *</Label>
+                      <Label className="text-brand-loam">Title *</Label>
                       <Input
                         value={formTitle}
                         onChange={(e) => setFormTitle(e.target.value)}
                         placeholder="e.g. Weekly Scrimmage"
-                        className="bg-zinc-900 border-zinc-600 text-white"
+                        className="ntg-input"
                         maxLength={200}
                         required
                       />
                     </div>
                     <div>
-                      <Label className="text-white">Description</Label>
+                      <Label className="text-brand-loam">Description</Label>
                       <Textarea
                         value={formDescription}
                         onChange={(e) => setFormDescription(e.target.value)}
                         placeholder="Optional details..."
-                        className="bg-zinc-900 border-zinc-600 text-white"
+                        className="ntg-input"
                         maxLength={500}
                         rows={3}
                       />
                     </div>
                     <div>
-                      <Label className="text-white">Division *</Label>
+                      <Label className="text-brand-loam">Division *</Label>
                       <Select value={formDivision} onValueChange={setFormDivision}>
-                        <SelectTrigger className="bg-zinc-900 border-zinc-600 text-white">
+                        <SelectTrigger className="bg-brand-stratum border-brand-line text-brand-ash">
                           <SelectValue placeholder="Select division" />
                         </SelectTrigger>
-                        <SelectContent className="bg-zinc-900 border-zinc-600">
+                        <SelectContent className="bg-brand-bedrock border-brand-line">
                           {divisions.map((d) => (
-                            <SelectItem key={d} value={d} className="text-white hover:bg-zinc-800">{d}</SelectItem>
+                            <SelectItem key={d} value={d} className="text-white hover:bg-brand-stratum">{d}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <Label className="text-white">Date *</Label>
+                        <Label className="text-brand-loam">Date *</Label>
                         <Input
                           type="date"
                           value={formDate}
                           onChange={(e) => setFormDate(e.target.value)}
-                          className="bg-zinc-900 border-zinc-600 text-white"
+                          className="ntg-input"
                           required
                         />
                       </div>
                       <div>
-                        <Label className="text-white">Time *</Label>
+                        <Label className="text-brand-loam">Time *</Label>
                         <Input
                           type="time"
                           value={formTime}
                           onChange={(e) => setFormTime(e.target.value)}
-                          className="bg-zinc-900 border-zinc-600 text-white"
+                          className="ntg-input"
                           required
                         />
                       </div>
                     </div>
                     <div className="flex justify-end gap-3 pt-2">
-                      <Button type="button" variant="outline" onClick={() => setCreateOpen(false)} className="border-zinc-600 text-zinc-300">
+                      <Button type="button" variant="outline" onClick={() => setCreateOpen(false)} className="border-brand-line text-brand-loam">
                         Cancel
                       </Button>
-                      <Button type="submit" disabled={creating} className="bg-red-600 hover:bg-red-700 text-white">
+                      <Button type="submit" disabled={creating} className="ntg-btn-primary">
                         {creating ? 'Creating...' : 'Create Session'}
                       </Button>
                     </div>
@@ -374,42 +375,42 @@ const Attendance = () => {
 
           {/* My Stats Bar */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div className="bg-zinc-900/50 rounded-xl p-5 border border-zinc-800 flex items-center gap-4">
+            <div className="ntg-surface-card p-5 flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center">
                 <CheckCircle2 className="text-white" size={24} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{myAttendanceCount}</p>
-                <p className="text-zinc-400 text-sm">Sessions Attended</p>
+                <p className="brand-signal text-2xl font-bold text-brand-ash">{myAttendanceCount}</p>
+                <p className="text-brand-loam text-sm">Sessions Attended</p>
               </div>
             </div>
-            <div className="bg-zinc-900/50 rounded-xl p-5 border border-zinc-800 flex items-center gap-4">
+            <div className="ntg-surface-card p-5 flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
                 <TrendingUp className="text-white" size={24} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{myAttendanceRate}%</p>
-                <p className="text-zinc-400 text-sm">Attendance Rate</p>
+                <p className="brand-signal text-2xl font-bold text-brand-ash">{myAttendanceRate}%</p>
+                <p className="text-brand-loam text-sm">Attendance Rate</p>
               </div>
             </div>
-            <div className="bg-zinc-900/50 rounded-xl p-5 border border-zinc-800 flex items-center gap-4">
+            <div className="ntg-surface-card p-5 flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
                 <Calendar className="text-white" size={24} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{sessions.length}</p>
-                <p className="text-zinc-400 text-sm">Total Sessions</p>
+                <p className="brand-signal text-2xl font-bold text-brand-ash">{sessions.length}</p>
+                <p className="text-brand-loam text-sm">Total Sessions</p>
               </div>
             </div>
           </div>
 
           <Tabs defaultValue="sessions" className="space-y-6">
-            <TabsList className="bg-zinc-900 border border-zinc-800">
-              <TabsTrigger value="sessions" className="data-[state=active]:bg-red-600 data-[state=active]:text-white text-zinc-400">
+            <TabsList className="bg-brand-bedrock border border-brand-line">
+              <TabsTrigger value="sessions" className="data-[state=active]:bg-brand-ember data-[state=active]:text-brand-ash text-brand-loam">
                 <Calendar className="w-4 h-4 mr-2" /> Sessions
               </TabsTrigger>
               {isLeader && (
-                <TabsTrigger value="tracking" className="data-[state=active]:bg-red-600 data-[state=active]:text-white text-zinc-400">
+                <TabsTrigger value="tracking" className="data-[state=active]:bg-brand-ember data-[state=active]:text-brand-ash text-brand-loam">
                   <BarChart3 className="w-4 h-4 mr-2" /> Tracking & Stats
                 </TabsTrigger>
               )}
@@ -420,22 +421,22 @@ const Attendance = () => {
               {/* Division filter */}
               <div className="mb-6">
                 <Select value={selectedDivisionFilter} onValueChange={setSelectedDivisionFilter}>
-                  <SelectTrigger className="w-48 bg-zinc-900 border-zinc-700 text-white">
+                  <SelectTrigger className="w-48 bg-brand-stratum border-brand-line text-brand-ash">
                     <SelectValue placeholder="Filter by division" />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-900 border-zinc-600">
-                    <SelectItem value="all" className="text-white hover:bg-zinc-800">All Divisions</SelectItem>
+                  <SelectContent className="bg-brand-bedrock border-brand-line">
+                    <SelectItem value="all" className="text-white hover:bg-brand-stratum">All Divisions</SelectItem>
                     {divisions.map((d) => (
-                      <SelectItem key={d} value={d} className="text-white hover:bg-zinc-800">{d}</SelectItem>
+                      <SelectItem key={d} value={d} className="text-white hover:bg-brand-stratum">{d}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               {loading ? (
-                <div className="text-zinc-400 text-center py-12">Loading sessions...</div>
+                <div className="text-brand-loam text-center py-12">Loading sessions...</div>
               ) : filteredSessions.length === 0 ? (
-                <div className="text-center py-16 text-zinc-500">
+                <div className="text-center py-16 text-brand-dust">
                   <Calendar size={48} className="mx-auto mb-4 opacity-30" />
                   <p className="text-lg">No training sessions found</p>
                   {isLeader && <p className="text-sm mt-2">Create one to get started!</p>}
@@ -452,29 +453,30 @@ const Attendance = () => {
                     return (
                       <div
                         key={session.id}
-                        className={`bg-zinc-900/50 rounded-xl p-6 border transition-all duration-300 ${
-                          isToday ? 'border-red-600/50 shadow-lg shadow-red-600/10' : 'border-zinc-800'
+                        className={`ntg-surface-card p-6 transition-all duration-300 ${
+                          isToday ? 'border-brand-ember/50 shadow-lg shadow-brand-ember/10' : 'border-brand-line'
                         }`}
                       >
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
-                              <h3 className="text-xl font-bold text-white">{session.title}</h3>
+                              <h3 className="text-xl font-bold text-brand-ash">{session.title}</h3>
                               {isToday && (
-                                <span className="px-2 py-0.5 bg-red-600/20 text-red-400 rounded-full text-xs font-semibold">
-                                  TODAY
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-brand-ember/20 border border-brand-ember/30 rounded-full">
+                                  <span className="w-1 h-1 rounded-full bg-brand-ember" aria-hidden />
+                                  <span className="brand-signal text-[10px] text-brand-ember">TODAY</span>
                                 </span>
                               )}
                               {isPast && !isToday && (
-                                <span className="px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded-full text-xs">
-                                  Past
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-brand-stratum border border-brand-line rounded-full">
+                                  <span className="brand-signal text-[10px] text-brand-dust">PAST</span>
                                 </span>
                               )}
                             </div>
                             {session.description && (
-                              <p className="text-zinc-400 text-sm mb-2">{session.description}</p>
+                              <p className="text-brand-loam text-sm mb-2">{session.description}</p>
                             )}
-                            <div className="flex items-center gap-4 text-sm text-zinc-500">
+                            <div className="flex items-center gap-4 text-sm text-brand-dust">
                               <span className="flex items-center gap-1">
                                 <Calendar size={14} />
                                 {sessionDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
@@ -483,7 +485,7 @@ const Attendance = () => {
                                 <Clock size={14} />
                                 {session.session_time}
                               </span>
-                              <span className="px-2 py-0.5 bg-zinc-900 text-zinc-300 rounded text-xs">
+                              <span className="px-2 py-0.5 bg-brand-stratum text-brand-loam rounded text-xs brand-signal">
                                 {session.division}
                               </span>
                               <span className="flex items-center gap-1">
@@ -517,7 +519,7 @@ const Attendance = () => {
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleDeleteSession(session.id)}
-                                className="text-red-400 hover:text-red-300 hover:bg-red-900/20"
+                                className="text-brand-ember hover:text-brand-taproot hover:bg-brand-taproot/20"
                               >
                                 <Trash2 size={16} />
                               </Button>
@@ -527,13 +529,13 @@ const Attendance = () => {
 
                         {/* Attendees list (expanded for leaders, compact for members) */}
                         {attendees.length > 0 && (
-                          <div className="mt-4 pt-4 border-t border-zinc-800">
-                            <p className="text-zinc-400 text-xs font-semibold mb-2 uppercase tracking-wider">Attendees</p>
+                          <div className="mt-4 pt-4 border-t border-brand-line">
+                            <p className="text-brand-loam text-xs font-semibold mb-2 uppercase tracking-wider">Attendees</p>
                             <div className="flex flex-wrap gap-2">
                               {attendees.map((a) => (
                                 <span
                                   key={a.id}
-                                  className="inline-flex items-center gap-1 px-3 py-1 bg-zinc-900 text-zinc-300 rounded-full text-sm"
+                                  className="inline-flex items-center gap-1 px-3 py-1 bg-brand-stratum text-brand-loam rounded-full text-sm"
                                 >
                                   <CheckCircle2 size={12} className="text-green-400" />
                                   {getDisplayName(a.user_id)}
@@ -554,29 +556,29 @@ const Attendance = () => {
               <TabsContent value="tracking">
                 <div className="space-y-8">
                   {/* Top Attendees */}
-                  <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                  <div className="ntg-surface-card p-6">
                     <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                       <Award size={20} className="text-yellow-400" />
                       Top Attendees
                     </h3>
                     {stats.topAttenders.length === 0 ? (
-                      <p className="text-zinc-500 text-center py-4">No attendance data yet</p>
+                      <p className="text-brand-dust text-center py-4">No attendance data yet</p>
                     ) : (
                       <div className="space-y-3">
                         {stats.topAttenders.map(([userId, count], idx) => {
                           const rate = sessions.length > 0 ? Math.round((count / sessions.length) * 100) : 0;
                           return (
-                            <div key={userId} className="flex items-center gap-4 bg-zinc-900/50 rounded-lg p-4">
-                              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
-                                idx === 0 ? 'bg-yellow-500 text-zinc-950' : idx === 1 ? 'bg-zinc-400 text-zinc-950' : idx === 2 ? 'bg-orange-600 text-white' : 'bg-zinc-800 text-zinc-300'
+                            <div key={userId} className="flex items-center gap-4 ntg-surface-card p-4">
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm brand-signal ${
+                                idx === 0 ? 'bg-yellow-500 text-brand-soil' : idx === 1 ? 'bg-brand-loam text-brand-soil' : idx === 2 ? 'bg-brand-clay text-brand-ash' : 'bg-brand-stratum text-brand-loam'
                               }`}>
                                 {idx + 1}
                               </div>
                               <div className="flex-1">
                                 <p className="text-white font-medium">{getDisplayName(userId)}</p>
-                                <p className="text-zinc-500 text-sm">{count} sessions • {rate}% rate</p>
+                                <p className="text-brand-dust text-sm">{count} sessions • {rate}% rate</p>
                               </div>
-                              <div className="w-24 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                              <div className="w-24 h-2 bg-brand-stratum rounded-full overflow-hidden">
                                 <div className="h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full" style={{ width: `${rate}%` }} />
                               </div>
                             </div>
@@ -587,7 +589,7 @@ const Attendance = () => {
                   </div>
 
                   {/* Per-Division Breakdown */}
-                  <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                  <div className="ntg-surface-card p-6">
                     <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                       <BarChart3 size={20} className="text-blue-400" />
                       Division Breakdown
@@ -603,9 +605,9 @@ const Attendance = () => {
                           : 0;
 
                         return (
-                          <div key={div} className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-700">
+                          <div key={div} className="ntg-surface-card p-4">
                             <h4 className="text-white font-medium mb-2">{div}</h4>
-                            <div className="space-y-1 text-sm text-zinc-400">
+                            <div className="space-y-1 text-sm text-brand-loam">
                               <p>{divSessions.length} sessions</p>
                               <p>{divAttendance.length} total check-ins</p>
                               <p>~{avgAttendance} avg per session</p>
@@ -617,31 +619,31 @@ const Attendance = () => {
                   </div>
 
                   {/* Full Attendance Grid */}
-                  <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                  <div className="ntg-surface-card p-6">
                     <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                       <Users size={20} className="text-purple-400" />
                       Full Attendance History
                     </h3>
                     {sessions.length === 0 ? (
-                      <p className="text-zinc-500 text-center py-4">No sessions yet</p>
+                      <p className="text-brand-dust text-center py-4">No sessions yet</p>
                     ) : (
                       <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                           <thead>
-                            <tr className="border-b border-zinc-700">
-                              <th className="text-left text-zinc-400 py-3 px-2 font-medium">Member</th>
+                            <tr className="border-b border-brand-line">
+                              <th className="text-left text-brand-loam py-3 px-2 font-medium">Member</th>
                               {sessions.slice(0, 10).map((s) => (
-                                <th key={s.id} className="text-center text-zinc-400 py-3 px-2 font-medium min-w-[80px]">
+                                <th key={s.id} className="text-center text-brand-loam py-3 px-2 font-medium min-w-[80px]">
                                   <div className="text-xs">{new Date(s.session_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
-                                  <div className="text-xs text-zinc-600">{s.division.slice(0, 8)}</div>
+                                  <div className="text-xs text-brand-dust">{s.division.slice(0, 8)}</div>
                                 </th>
                               ))}
-                              <th className="text-center text-zinc-400 py-3 px-2 font-medium">Total</th>
+                              <th className="text-center text-brand-loam py-3 px-2 font-medium">Total</th>
                             </tr>
                           </thead>
                           <tbody>
                             {Object.keys(stats.userAttendanceCount).map((userId) => (
-                              <tr key={userId} className="border-b border-zinc-800">
+                              <tr key={userId} className="border-b border-brand-line">
                                 <td className="py-3 px-2 text-white font-medium">{getDisplayName(userId)}</td>
                                 {sessions.slice(0, 10).map((s) => {
                                   const present = attendance.some(
@@ -652,7 +654,7 @@ const Attendance = () => {
                                       {present ? (
                                         <CheckCircle2 size={16} className="text-green-400 mx-auto" />
                                       ) : (
-                                        <XCircle size={16} className="text-zinc-500 mx-auto" />
+                                        <XCircle size={16} className="text-brand-dust mx-auto" />
                                       )}
                                     </td>
                                   );

@@ -128,13 +128,13 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
   return (
     <div className="flex flex-col items-center space-y-4">
       <div className="relative group">
-        <Avatar className="h-32 w-32 border-4 border-zinc-700">
+        <Avatar className="h-32 w-32 border-4 border-brand-line">
           <AvatarImage 
             src={currentAvatarUrl} 
             alt="Profile picture"
             className="object-cover"
           />
-          <AvatarFallback className="bg-gradient-to-br from-red-600 to-orange-600 text-white text-2xl">
+          <AvatarFallback className="bg-brand-stratum text-brand-ash text-2xl">
             <Camera size={32} />
           </AvatarFallback>
         </Avatar>
@@ -151,7 +151,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
           disabled={uploading}
           variant="outline"
           size="sm"
-          className="text-white border-zinc-600 hover:bg-zinc-900"
+          className="ntg-btn-ghost text-sm px-3 py-2"
         >
           {uploading ? (
             <>Uploading...</>
@@ -168,7 +168,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
             onClick={removeAvatar}
             variant="outline"
             size="sm"
-            className="text-red-400 border-red-600 hover:bg-red-900/20"
+            className="text-brand-ember border-brand-ember/50 hover:bg-brand-taproot/20 text-sm px-3 py-2"
           >
             <X size={16} className="mr-2" />
             Remove
@@ -184,7 +184,7 @@ export const AvatarUpload: React.FC<AvatarUploadProps> = ({
         className="hidden"
       />
 
-      <p className="text-xs text-zinc-400 text-center max-w-xs">
+      <p className="brand-signal text-brand-dust text-center max-w-xs">
         Upload a profile picture. Supported formats: JPEG, PNG, WebP. Max size: 5MB.
       </p>
     </div>

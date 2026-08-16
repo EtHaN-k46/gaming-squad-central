@@ -44,7 +44,7 @@ const DemoRostersPage = () => {
         <div className="relative flex-1 max-w-md">
           <label htmlFor="roster-search" className="sr-only">Search players</label>
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-dust"
             aria-hidden
           />
           <input
@@ -53,7 +53,7 @@ const DemoRostersPage = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search team or player"
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-50 placeholder:text-zinc-600 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-600/50"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg ntg-input text-sm"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -62,10 +62,10 @@ const DemoRostersPage = () => {
               key={btn.value}
               type="button"
               onClick={() => setDivisionFilter(btn.value)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:-translate-y-px active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50 ${
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:-translate-y-px active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ember/50 ${
                 divisionFilter === btn.value
-                  ? 'bg-red-600 text-white'
-                  : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
+                  ? 'bg-brand-ember text-brand-ash'
+                  : 'bg-brand-bedrock text-brand-loam border border-brand-line'
               }`}
             >
               {btn.label}
@@ -76,15 +76,15 @@ const DemoRostersPage = () => {
 
       {teams.length === 0 ? (
         <Reveal>
-          <div className="text-center py-16 border border-dashed border-zinc-800 rounded-2xl">
-            <p className="text-zinc-400 mb-2">No teams match your search.</p>
+          <div className="text-center py-16 border border-dashed border-brand-line rounded-2xl">
+            <p className="text-brand-loam mb-2">No teams match your search.</p>
             <button
               type="button"
               onClick={() => {
                 setSearch('');
                 setDivisionFilter('all');
               }}
-              className="text-sm text-red-400 hover:text-red-300 transition-colors"
+              className="text-sm text-brand-ember hover:text-brand-taproot transition-colors"
             >
               Clear filters
             </button>
@@ -94,9 +94,9 @@ const DemoRostersPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {teams.map((team, i) => (
             <Reveal key={team.name} delay={i * 0.05}>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+              <div className="rounded-2xl border border-brand-line bg-brand-bedrock/40 overflow-hidden">
                 <div
-                  className="px-5 py-4 border-b border-zinc-800"
+                  className="px-5 py-4 border-b border-brand-line"
                   style={{
                     background: `linear-gradient(135deg, ${team.colorHex}18, transparent)`,
                   }}
@@ -104,18 +104,18 @@ const DemoRostersPage = () => {
                   <h3 className="font-bold text-lg" style={{ color: team.colorHex }}>
                     {team.name}
                   </h3>
-                  <p className="text-zinc-500 text-sm">
+                  <p className="text-brand-dust text-sm">
                     {team.division} · {team.players.length} players
                   </p>
                 </div>
-                <ul className="divide-y divide-zinc-800/80">
+                <ul className="divide-y divide-brand-line/80">
                   {team.players.map((player) => (
                     <li key={player.id}>
                       <button
                         type="button"
                         onClick={() => setSelectedPlayer({ player, team })}
-                        className={`w-full flex items-center justify-between px-5 py-3 hover:bg-zinc-800/30 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-500/50 ${
-                          selectedPlayer?.player.id === player.id ? 'bg-zinc-800/40' : ''
+                        className={`w-full flex items-center justify-between px-5 py-3 hover:bg-brand-stratum/30 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-ember/50 ${
+                          selectedPlayer?.player.id === player.id ? 'bg-brand-stratum/40' : ''
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -135,7 +135,7 @@ const DemoRostersPage = () => {
                                 <Crown className="w-3.5 h-3.5 text-amber-400" aria-label="Captain" />
                               )}
                             </p>
-                            <p className="text-xs text-zinc-500">{player.role}</p>
+                            <p className="text-xs text-brand-dust">{player.role}</p>
                           </div>
                         </div>
                       </button>
@@ -157,24 +157,24 @@ const DemoRostersPage = () => {
               background: `linear-gradient(135deg, ${selectedPlayer.team.colorHex}10, transparent)`,
             }}
           >
-            <h3 className="text-xl font-bold text-zinc-50 mb-1">
+            <h3 className="text-xl font-bold text-brand-ash mb-1">
               {selectedPlayer.player.username}
             </h3>
-            <p className="text-sm text-zinc-500 mb-4">
+            <p className="text-sm text-brand-dust mb-4">
               {selectedPlayer.team.name} · {selectedPlayer.player.role}
               {selectedPlayer.player.isCaptain && ' · Captain'}
             </p>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-zinc-500 text-xs mb-1">Division</dt>
+                <dt className="text-brand-dust text-xs mb-1">Division</dt>
                 <dd style={{ color: divisionColor(selectedPlayer.team.division) }}>
                   {selectedPlayer.team.division}
                 </dd>
               </div>
               {selectedPlayer.player.discord && (
                 <div>
-                  <dt className="text-zinc-500 text-xs mb-1">Discord</dt>
-                  <dd className="font-mono text-zinc-300">{selectedPlayer.player.discord}</dd>
+                  <dt className="text-brand-dust text-xs mb-1">Discord</dt>
+                  <dd className="font-mono text-brand-loam">{selectedPlayer.player.discord}</dd>
                 </div>
               )}
             </dl>

@@ -9,11 +9,11 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-zinc-950 pt-20 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-brand-soil pt-20 flex items-center justify-center px-4">
       <div className="text-center max-w-md">
-        <p className="font-mono text-6xl font-bold text-red-600 mb-4">404</p>
-        <h1 className="text-2xl font-bold text-zinc-50 mb-3">Page not found</h1>
-        <p className="text-zinc-400 mb-8 leading-relaxed">
+        <p className="brand-signal text-6xl font-bold text-brand-ember mb-4">404</p>
+        <h1 className="brand-display text-2xl font-bold text-brand-ash mb-3">Page not found</h1>
+        <p className="text-brand-loam mb-8 leading-relaxed">
           That route does not exist. Head back to the homepage or open the ops preview.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

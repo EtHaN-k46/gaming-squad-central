@@ -148,19 +148,17 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center py-20">
+    <div className="min-h-screen bg-brand-soil flex items-center justify-center py-20">
       <div className="container mx-auto px-4">
         <div className="max-w-md mx-auto">
-          <div className="bg-zinc-900/50 rounded-xl p-8 border border-zinc-800">
+          <div className="ntg-surface-card p-8">
             <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-xl">N</span>
-              </div>
-              <h1 className="text-3xl font-bold text-zinc-50 mb-2">
-                {isLogin ? 'Welcome Back' : 'Join Nitara Gaming'}
+              <p className="brand-signal text-brand-dust mb-3">NTA—ROOTS</p>
+              <h1 className="brand-display text-3xl font-bold text-brand-ash mb-2">
+                {isLogin ? 'Welcome back' : 'Put down roots'}
               </h1>
-              <p className="text-zinc-400">
-                {isLogin ? 'Sign in to your account' : 'Create your gaming account'}
+              <p className="text-brand-loam font-body">
+                {isLogin ? 'Sign in to your account' : 'Create your account to start vetting'}
               </p>
             </div>
 
@@ -171,7 +169,7 @@ const Auth = () => {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-zinc-300 text-sm font-medium mb-2">
+                      <label className="block text-brand-loam text-sm font-medium mb-2">
                         First Name
                       </label>
                       <input
@@ -185,7 +183,7 @@ const Auth = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-zinc-300 text-sm font-medium mb-2">
+                      <label className="block text-brand-loam text-sm font-medium mb-2">
                         Last Name
                       </label>
                       <input
@@ -200,7 +198,7 @@ const Auth = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-zinc-300 text-sm font-medium mb-2">
+                    <label className="block text-brand-loam text-sm font-medium mb-2">
                       Username
                     </label>
                     <input
@@ -217,7 +215,7 @@ const Auth = () => {
               )}
 
               <div>
-                <label className="block text-zinc-300 text-sm font-medium mb-2">
+                <label className="block text-brand-loam text-sm font-medium mb-2">
                   Email
                 </label>
                 <input
@@ -233,7 +231,7 @@ const Auth = () => {
               </div>
 
               <div>
-                <label className="block text-zinc-300 text-sm font-medium mb-2">
+                <label className="block text-brand-loam text-sm font-medium mb-2">
                   Password
                 </label>
                 <div className="relative">
@@ -251,7 +249,7 @@ const Auth = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3.5 text-zinc-400 hover:text-white"
+                    className="absolute right-3 top-3.5 text-brand-dust hover:text-brand-ash"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -269,11 +267,11 @@ const Auth = () => {
             </form>
 
             <div className="mt-8 text-center">
-              <p className="text-zinc-400">
+              <p className="text-brand-loam">
                 {isLogin ? "Don't have an account?" : "Already have an account?"}{' '}
                 <button
                   onClick={() => setIsLogin(!isLogin)}
-                  className="text-red-500 hover:text-red-400 font-medium"
+                  className="text-brand-ember hover:text-brand-taproot font-medium"
                 >
                   {isLogin ? 'Sign up' : 'Sign in'}
                 </button>
