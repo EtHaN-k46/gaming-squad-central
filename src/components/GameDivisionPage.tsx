@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MVP_DIVISION_BY_NAME } from '@/lib/divisions';
+import { canShowRoster, rosterGateState } from '@/lib/access';
 
 interface TeamMember {
   id: string;
@@ -58,6 +59,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
   const { user } = useAuth();
   const { isVetted, loading: vettingLoading } = useVettingStatus();
   const { toast } = useToast();
+  const rosterState = rosterGateState(user, isVetted, vettingLoading);
 
   const fetchData = async (isCancelled?: () => boolean) => {
     try {
@@ -108,11 +110,13 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
   };
 
   useEffect(() => {
-    if (vettingLoading) {
+    const gate = rosterGateState(user, isVetted, vettingLoading);
+
+    if (gate === 'loading') {
       return;
     }
 
-    if (!user || !isVetted) {
+    if (gate !== 'ready') {
       setTeamMembers([]);
       setDivisionHead(null);
       setIsAdmin(false);
@@ -366,14 +370,14 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
       </div>
 
       <div className="container mx-auto px-4 py-16 max-w-7xl">
-        {divisionHead && (
+        {canShowRoster(user, isVetted, vettingLoading) && divisionHead && (
           <div className="mb-16 max-w-lg mx-auto">
             <div
               className="ntg-surface-card p-8 text-center"
               style={{ borderLeftWidth: 3, borderLeftColor: accentColor }}
             >
               <div className="flex items-center justify-center gap-2 mb-4">
-                <Crown className="text-brand-clay" size={22} />
+                <Crown style={{ color: accentColor }} size={22} />
                 <h3 className="font-display text-xl font-bold text-brand-ash">Division head</h3>
               </div>
               <h4 className="font-display text-lg font-semibold text-brand-ash mb-1">
@@ -390,20 +394,34 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
             <h2 className="brand-display text-3xl md:text-4xl font-bold text-brand-ash mb-4">
               Team roster
             </h2>
-            {!user && (
-              <p className="font-body text-brand-loam max-w-lg mx-auto">
-                Sign in to view the team roster after your account is approved.
-              </p>
-            )}
-            {user && !isVetted && (
-              <p className="font-body text-brand-loam max-w-lg mx-auto">
-                Roster details are available to vetted members only. Complete your profile and wait
-                for admin approval.
-              </p>
-            )}
+            {(() => {
+              switch (rosterState) {
+                case 'loading':
+                  return null;
+                case 'signed-out':
+                  return (
+                    <p className="font-body text-brand-loam max-w-lg mx-auto">
+                      Sign in to view the team roster after your account is approved.
+                    </p>
+                  );
+                case 'unvetted':
+                  return (
+                    <p className="font-body text-brand-loam max-w-lg mx-auto">
+                      Roster details are available to vetted members only. Complete your profile and
+                      wait for admin approval.
+                    </p>
+                  );
+                case 'ready':
+                  return null;
+                default: {
+                  const _exhaustive: never = rosterState;
+                  return _exhaustive;
+                }
+              }
+            })()}
           </div>
 
-          {user && isVetted && (
+          {canShowRoster(user, isVetted, vettingLoading) && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
               {renderTeamCard(1)}
               {renderTeamCard(2)}

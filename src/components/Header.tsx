@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useVettingStatus } from '@/hooks/useVettingStatus';
 import { useToast } from '@/hooks/use-toast';
 import { MVP_DIVISIONS } from '@/lib/divisions';
+import { canShowOpsNav } from '@/lib/access';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,7 +29,7 @@ const Header = () => {
 
   const navItems = [
     { name: 'Home', path: '/' },
-    ...(user && isVetted
+    ...(canShowOpsNav(user, isVetted)
       ? [
           { name: 'Dashboard', path: '/dashboard' },
           { name: 'Calendar', path: '/calendar' },

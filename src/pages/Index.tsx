@@ -86,7 +86,7 @@ const Index = () => {
       return <StatusChip dotColor="var(--brand-ember)" label={BRAND.voice.vettedChip} />;
     }
     if (user && vettingStatus === 'pending') {
-      return <StatusChip dotColor="var(--brand-clay)" label="VETTING PENDING · ALL BRANCHES" />;
+      return <StatusChip dotColor="var(--brand-dust)" label="VETTING PENDING · ALL BRANCHES" />;
     }
     return <StatusChip dotColor="var(--brand-ember)" label="VETTING OPEN · ALL BRANCHES" />;
   };
