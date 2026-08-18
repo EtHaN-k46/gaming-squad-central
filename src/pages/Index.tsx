@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useVettingStatus } from '@/hooks/useVettingStatus';
 import HeroCanvas from '@/components/marketing/HeroCanvas';
 import Reveal from '@/components/motion/Reveal';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 import { BRAND } from '@/lib/brand';
 import { MVP_DIVISIONS } from '@/lib/divisions';
 
@@ -35,9 +36,20 @@ const opsItems = [
   },
 ];
 
-const StatusChip = ({ dotColor, label }: { dotColor: string; label: string }) => (
+const StatusChip = ({
+  dotColor,
+  label,
+  isLive = false,
+}: {
+  dotColor: string;
+  label: string;
+  isLive?: boolean;
+}) => (
   <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-line bg-brand-bedrock/80">
-    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
+    <span
+      className={`w-1.5 h-1.5 rounded-full shrink-0${isLive ? ' ntg-live-dot' : ''}`}
+      style={{ backgroundColor: dotColor, color: dotColor }}
+    />
     <span className="brand-signal text-[11px] text-brand-loam">{label}</span>
   </span>
 );
@@ -88,7 +100,9 @@ const Index = () => {
     if (user && vettingStatus === 'pending') {
       return <StatusChip dotColor="var(--brand-dust)" label="VETTING PENDING · ALL BRANCHES" />;
     }
-    return <StatusChip dotColor="var(--brand-ember)" label="VETTING OPEN · ALL BRANCHES" />;
+    return (
+      <StatusChip dotColor="var(--brand-ember)" label="VETTING OPEN · ALL BRANCHES" isLive />
+    );
   };
 
   return (
@@ -140,30 +154,35 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {MVP_DIVISIONS.map((division, i) => (
               <Reveal key={division.slug} delay={i * 0.06}>
-                <Link
-                  to={division.path}
-                  className="group ntg-surface-card block h-full overflow-hidden transition-all duration-300 hover:-translate-y-px active:scale-[0.99]"
-                  style={{ borderLeftWidth: 3, borderLeftColor: division.colorHex }}
-                >
-                  <div className="p-6">
-                    <p className="brand-signal mb-4">Founding branch — 2026</p>
-                    <h3 className="brand-display text-2xl font-bold text-brand-ash mb-2">
-                      {division.name}
-                    </h3>
-                    <p
-                      className="brand-signal mb-4 text-[11px]"
-                      style={{ color: division.colorHex }}
-                    >
-                      {division.code}
-                    </p>
-                    <p className="font-body text-brand-loam text-sm leading-relaxed mb-4">
-                      {division.format}
-                    </p>
-                    <span className="brand-signal text-brand-dust group-hover:text-brand-loam transition-colors">
-                      View branch →
-                    </span>
-                  </div>
-                </Link>
+                <SpotlightCard asChild tint={division.colorHex}>
+                  <Link
+                    to={division.path}
+                    className="group ntg-surface-card block h-full overflow-hidden transition-all duration-300 hover:-translate-y-px active:scale-[0.99]"
+                    style={{ borderLeftWidth: 3, borderLeftColor: division.colorHex }}
+                  >
+                    <div className="p-6">
+                      <p className="brand-signal mb-4">Founding branch — 2026</p>
+                      <h3 className="brand-display text-2xl font-bold text-brand-ash mb-2">
+                        {division.name}
+                      </h3>
+                      <p
+                        className="brand-signal mb-4 text-[11px]"
+                        style={{ color: division.colorHex }}
+                      >
+                        {division.code}
+                      </p>
+                      <p className="font-body text-brand-loam text-sm leading-relaxed mb-4">
+                        {division.format}
+                      </p>
+                      <span className="brand-signal text-brand-dust group-hover:text-brand-loam transition-colors inline-flex items-center gap-1">
+                        View branch{' '}
+                        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                </SpotlightCard>
               </Reveal>
             ))}
 
@@ -200,19 +219,21 @@ const Index = () => {
             {opsItems.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.05}>
                 {opsUnlocked ? (
-                  <Link
-                    to={item.link}
-                    className="group ntg-surface-card p-6 block transition-all duration-200 hover:-translate-y-px active:scale-[0.99]"
-                  >
-                    <p className="brand-signal mb-4 text-brand-dust">{item.label}</p>
-                    <item.icon className="w-5 h-5 text-brand-loam mb-4" />
-                    <h3 className="font-display text-lg font-semibold text-brand-ash mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-brand-dust text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </Link>
+                  <SpotlightCard asChild>
+                    <Link
+                      to={item.link}
+                      className="group ntg-surface-card p-6 block transition-all duration-200 hover:-translate-y-px active:scale-[0.99]"
+                    >
+                      <p className="brand-signal mb-4 text-brand-dust">{item.label}</p>
+                      <item.icon className="w-5 h-5 text-brand-loam mb-4" />
+                      <h3 className="font-display text-lg font-semibold text-brand-ash mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="font-body text-brand-dust text-sm leading-relaxed">
+                        {item.description}
+                      </p>
+                    </Link>
+                  </SpotlightCard>
                 ) : (
                   <div className="ntg-surface-card p-6 opacity-80">
                     <p className="brand-signal mb-4 text-brand-dust">{item.label}</p>

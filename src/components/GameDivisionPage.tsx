@@ -6,6 +6,7 @@ import { useVettingStatus } from '@/hooks/useVettingStatus';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 import { MVP_DIVISION_BY_NAME } from '@/lib/divisions';
 import { canShowRoster, rosterGateState } from '@/lib/access';
 
@@ -221,8 +222,9 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
       teamNumber === 1 ? teamSettings.team1_max_players : teamSettings.team2_max_players;
 
     return (
-      <div
+      <SpotlightCard
         className="ntg-surface-card p-6 h-full"
+        tint={accentColor}
         style={{ borderLeftWidth: 3, borderLeftColor: accentColor }}
       >
         <div className="flex items-center justify-between mb-6">
@@ -330,7 +332,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
             )}
           </div>
         )}
-      </div>
+      </SpotlightCard>
     );
   };
 

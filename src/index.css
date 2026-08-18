@@ -22,9 +22,11 @@
     --brand-dust: #52525B;
     --brand-line: #27272A;
 
-    /* Season action/depth aliases — swap per season later (spring/summer/winter deferred) */
+    /* Season action/depth aliases — autumn is the default season */
     --brand-action: var(--brand-ember);
     --brand-depth: var(--brand-taproot);
+    /* Text drawn on top of --brand-action; autumn's ember is dark enough for --brand-ash */
+    --brand-action-ink: var(--brand-ash);
 
     /* shadcn HSL bridge (mapped to brand values) */
     --background: 240 9% 4%;
@@ -68,6 +70,29 @@
 
     --ntg-val: 0 72% 51%;
     --ntg-apex: 25 95% 53%;
+  }
+
+  /*
+   * Manual season switcher overrides — action/depth only; branch heats never change.
+   * Spring/summer/winter action colors are too light for --brand-ash text at WCAG AA,
+   * so those seasons also swap --brand-action-ink to a dark ink for on-fill text.
+   */
+  :root[data-season='spring'] {
+    --brand-action: #4ADE80;
+    --brand-depth: #14532D;
+    --brand-action-ink: var(--brand-soil);
+  }
+
+  :root[data-season='summer'] {
+    --brand-action: #FACC15;
+    --brand-depth: #92400E;
+    --brand-action-ink: var(--brand-soil);
+  }
+
+  :root[data-season='winter'] {
+    --brand-action: #38BDF8;
+    --brand-depth: #1E3A5F;
+    --brand-action-ink: var(--brand-soil);
   }
 
   .dark {
@@ -215,36 +240,159 @@
   }
 
   .ntg-btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg uppercase tracking-wide;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg uppercase tracking-wide;
     background-color: var(--brand-action);
-    color: var(--brand-ash);
+    /* Resting fill swaps per season and can be light (spring/summer/winter), so text
+       tracks --brand-action-ink rather than a hardcoded --brand-ash. */
+    color: var(--brand-action-ink);
     font-family: 'Archivo', system-ui, sans-serif;
     font-weight: 600;
-    @apply transition-all duration-200 hover:-translate-y-px active:scale-[0.98];
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-action) 35%, transparent);
+    @apply transition-all duration-200 hover:-translate-y-px active:translate-y-px active:scale-[0.97];
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
     --tw-ring-color: var(--brand-action);
     --tw-ring-offset-color: var(--brand-soil);
   }
 
-  .ntg-btn-primary:hover {
+  .ntg-btn-primary:hover:not(:disabled):not(.is-loading) {
+    /* --brand-depth is a dark shade in every season, so text goes back to --brand-ash */
     background-color: var(--brand-depth);
+    color: var(--brand-ash);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-action) 35%, transparent);
+  }
+
+  .ntg-btn-primary:disabled,
+  .ntg-btn-primary.is-loading {
+    @apply cursor-not-allowed pointer-events-none opacity-60;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .ntg-btn-primary.is-success {
+    background-color: #16a34a;
+    color: var(--brand-ash);
+    box-shadow: 0 8px 24px color-mix(in srgb, #16a34a 35%, transparent);
   }
 
   .ntg-btn-ghost {
-    @apply inline-flex items-center justify-center rounded-lg uppercase tracking-wide;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg uppercase tracking-wide;
     background-color: transparent;
     border: 1px solid var(--brand-stratum);
     color: var(--brand-ash);
     font-family: 'Archivo', system-ui, sans-serif;
     font-weight: 600;
-    @apply transition-all duration-200 active:scale-[0.98];
+    @apply transition-all duration-200 hover:-translate-y-px active:translate-y-px active:scale-[0.97];
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    --tw-ring-color: var(--brand-action);
     --tw-ring-offset-color: var(--brand-soil);
   }
 
-  .ntg-btn-ghost:hover {
-    border-color: var(--brand-line);
+  .ntg-btn-ghost:hover:not(:disabled):not(.is-loading) {
+    border-color: var(--brand-action);
     background-color: var(--brand-stratum);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-action) 18%, transparent);
+  }
+
+  .ntg-btn-ghost:disabled,
+  .ntg-btn-ghost.is-loading {
+    @apply cursor-not-allowed pointer-events-none opacity-50;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .ntg-btn-ghost.is-selected {
+    border-color: var(--brand-action);
+    background-color: color-mix(in srgb, var(--brand-action) 14%, transparent);
+    color: var(--brand-ash);
+  }
+
+  .ntg-btn-ghost.is-selected:hover:not(:disabled):not(.is-loading) {
+    border-color: var(--brand-action);
+    background-color: color-mix(in srgb, var(--brand-action) 20%, transparent);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-action) 18%, transparent);
+  }
+
+  .ntg-btn-ghost.is-success {
+    border-color: #16a34a;
+    color: #4ade80;
+  }
+
+  .ntg-btn-spinner {
+    @apply inline-block h-3.5 w-3.5 shrink-0 rounded-full;
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
+    animation: ntg-btn-spin 0.6s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ntg-btn-spinner {
+      animation-duration: 1.2s;
+    }
+  }
+
+  @keyframes ntg-btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ntg-spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ntg-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--spot-tint, var(--brand-action)) 18%, transparent),
+      transparent 70%
+    );
+    transition: opacity 0.3s ease;
+  }
+
+  .ntg-spotlight:hover::after {
+    opacity: 1;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .ntg-spotlight::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ntg-spotlight::after {
+      transition: none;
+    }
+
+    .ntg-spotlight:hover::after {
+      opacity: 0;
+    }
+  }
+
+  .ntg-live-dot {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ntg-live-dot {
+      animation: ntg-live-pulse 2s ease-out infinite;
+    }
+  }
+
+  @keyframes ntg-live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 8px color-mix(in srgb, currentColor 0%, transparent);
+    }
   }
 
   .brand-signal {

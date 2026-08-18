@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MVP_DIVISIONS } from '@/lib/divisions';
+import SeasonSwitcher from '@/components/SeasonSwitcher';
 
 const LOGO = '/lovable-uploads/a1fca067-d591-4c53-9625-1589f2126a59.png';
 const DISCORD_URL = 'https://discord.gg/p38PeNGh';
@@ -66,10 +67,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-brand-line">
+        <div className="mt-10 pt-6 border-t border-brand-line flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <p className="brand-signal">
             &copy; {new Date().getFullYear()} Nitara Gaming. All rights reserved.
           </p>
+          <SeasonSwitcher />
         </div>
       </div>
     </footer>
