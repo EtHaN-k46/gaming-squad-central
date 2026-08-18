@@ -463,7 +463,11 @@ const Attendance = () => {
                               <h3 className="text-xl font-bold text-brand-ash">{session.title}</h3>
                               {isToday && (
                                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-brand-ember/20 border border-brand-ember/30 rounded-full">
-                                  <span className="w-1 h-1 rounded-full bg-brand-ember" aria-hidden />
+                                  <span
+                                    className="w-1 h-1 rounded-full bg-brand-ember ntg-live-dot"
+                                    style={{ color: 'var(--brand-ember)' }}
+                                    aria-hidden
+                                  />
                                   <span className="brand-signal text-[10px] text-brand-ember">TODAY</span>
                                 </span>
                               )}
