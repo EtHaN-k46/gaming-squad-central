@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MVP_DIVISION_BY_NAME } from '@/lib/divisions';
+import { canShowRoster } from '@/lib/access';
 
 interface TeamMember {
   id: string;
@@ -112,7 +113,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
       return;
     }
 
-    if (!user || !isVetted) {
+    if (!canShowRoster(user, isVetted)) {
       setTeamMembers([]);
       setDivisionHead(null);
       setIsAdmin(false);
@@ -403,7 +404,7 @@ const GameDivisionPage: React.FC<GameDivisionPageProps> = ({
             )}
           </div>
 
-          {user && isVetted && (
+          {canShowRoster(user, isVetted) && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
               {renderTeamCard(1)}
               {renderTeamCard(2)}

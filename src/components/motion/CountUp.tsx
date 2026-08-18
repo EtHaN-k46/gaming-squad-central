@@ -26,7 +26,9 @@ const CountUp = ({ value, suffix = '', className }: CountUpProps) => {
       onUpdate: () => setDisplay(Math.round(obj.val)),
     });
 
-    return () => tween.kill();
+    return () => {
+      tween.kill();
+    };
   }, [value]);
 
   return (
