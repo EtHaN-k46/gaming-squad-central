@@ -29,7 +29,7 @@ const HeroCanvas = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 80% 50% at 50% 20%, color-mix(in srgb, var(--brand-ember) 12%, transparent), transparent 55%), var(--brand-soil)',
+            'radial-gradient(ellipse 80% 50% at 50% 20%, color-mix(in srgb, var(--brand-bedrock) 70%, transparent), transparent 55%), var(--brand-soil)',
         }}
         aria-hidden="true"
       />

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canShowOpsNav, canShowRoster, resolveRouteAccess } from '@/lib/access';
+import { canShowOpsNav, canShowRoster, resolveRouteAccess, rosterGateState } from '@/lib/access';
 
 const user = { id: 'user-1' };
 
@@ -30,6 +30,30 @@ describe('canShowRoster', () => {
 
   it('shows roster when the user is vetted', () => {
     expect(canShowRoster(user, true)).toBe(true);
+  });
+
+  it('hides roster while vetting is still loading', () => {
+    expect(canShowRoster(user, true, true)).toBe(false);
+    expect(canShowRoster(user, false, true)).toBe(false);
+  });
+});
+
+describe('rosterGateState', () => {
+  it('returns signed-out when there is no user', () => {
+    expect(rosterGateState(null, false, false)).toBe('signed-out');
+    expect(rosterGateState(null, true, true)).toBe('signed-out');
+  });
+
+  it('returns loading before treating a signed-in user as unvetted', () => {
+    expect(rosterGateState(user, false, true)).toBe('loading');
+  });
+
+  it('returns unvetted after a pending fetch', () => {
+    expect(rosterGateState(user, false, false)).toBe('unvetted');
+  });
+
+  it('returns ready for a vetted user', () => {
+    expect(rosterGateState(user, true, false)).toBe('ready');
   });
 });
 
