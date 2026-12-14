@@ -123,21 +123,21 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   };
 
   const gameColors = {
-    'Apex Legends': 'bg-orange-500',
-    'Valorant': 'bg-red-600',
+    'Apex Legends': 'bg-brand-clay',
+    'Valorant': 'bg-brand-ember',
     'Call of Duty': 'bg-green-600',
     'Siege X': 'bg-blue-600',
     'Call of Duty Mobile': 'bg-purple-600'
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-gray-900 rounded-xl p-6 w-full max-w-lg border border-gray-800">
+    <div className="fixed inset-0 bg-brand-soil/80 flex items-center justify-center z-50 p-4">
+      <div className="ntg-surface-card p-6 w-full max-w-lg">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-white">{event.title}</h2>
+          <h2 className="brand-display text-2xl font-bold text-brand-ash">{event.title}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white"
+            className="text-brand-loam hover:text-brand-ash"
           >
             <X size={24} />
           </button>
@@ -147,53 +147,53 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           {/* Game and Division */}
           <div className="flex items-center space-x-4">
             <div className="flex items-center">
-              <GamepadIcon className="text-gray-400 mr-2" size={20} />
-              <span className="text-white font-medium">{event.game}</span>
+              <GamepadIcon className="text-brand-loam mr-2" size={20} />
+              <span className="text-brand-ash font-medium">{event.game}</span>
               <div 
-                className={`w-3 h-3 rounded-full ml-2 ${gameColors[event.game as keyof typeof gameColors] || 'bg-gray-600'}`}
+                className={`w-3 h-3 rounded-full ml-2 ${gameColors[event.game as keyof typeof gameColors] || 'bg-brand-dust'}`}
               />
             </div>
             {event.division && (
               <div className="flex items-center">
-                <Users className="text-gray-400 mr-2" size={20} />
-                <span className="text-white font-medium">{event.division}</span>
+                <Users className="text-brand-loam mr-2" size={20} />
+                <span className="text-brand-ash font-medium">{event.division}</span>
               </div>
             )}
           </div>
 
           {/* Date and Time */}
-          <div className="bg-gray-800/50 rounded-lg p-4 space-y-3">
+          <div className="bg-brand-stratum rounded-lg p-4 space-y-3 border border-brand-line">
             {event.is_recurring ? (
               <div className="flex items-center">
-                <Calendar className="text-gray-400 mr-2" size={20} />
+                <Calendar className="text-brand-dust mr-2" size={20} />
                 <div>
-                  <span className="text-white font-medium">
+                  <span className="brand-signal text-brand-ash">
                     Every {event.recurrence_day !== null ? getDayName(event.recurrence_day) : 'Week'}
                   </span>
-                  <div className="text-sm text-gray-400">Recurring weekly event</div>
+                  <div className="brand-signal text-brand-dust text-[10px] mt-0.5">Recurring weekly event</div>
                 </div>
               </div>
             ) : (
               <div className="flex items-center">
-                <Calendar className="text-gray-400 mr-2" size={20} />
+                <Calendar className="text-brand-dust mr-2" size={20} />
                 <div>
-                  <span className="text-white font-medium">{formatDate(event.event_date)}</span>
-                  <div className="text-sm text-gray-400">One-time event</div>
+                  <span className="brand-signal text-brand-ash">{formatDate(event.event_date)}</span>
+                  <div className="brand-signal text-brand-dust text-[10px] mt-0.5">One-time event</div>
                 </div>
               </div>
             )}
 
             <div className="flex items-center">
-              <Clock className="text-gray-400 mr-2" size={20} />
-              <span className="text-white font-medium">{formatTime(event.event_time)}</span>
+              <Clock className="text-brand-dust mr-2" size={20} />
+              <span className="brand-signal text-brand-ash">{formatTime(event.event_time)}</span>
             </div>
           </div>
 
           {/* Description */}
           {event.description && (
-            <div className="bg-gray-800/50 rounded-lg p-4">
-              <h4 className="text-white font-medium mb-2">Description</h4>
-              <p className="text-gray-300 text-sm leading-relaxed">{event.description}</p>
+            <div className="bg-brand-stratum rounded-lg p-4 border border-brand-line">
+              <h4 className="text-brand-ash font-medium mb-2">Description</h4>
+              <p className="text-brand-loam text-sm leading-relaxed">{event.description}</p>
             </div>
           )}
 
@@ -201,14 +201,14 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           <div className="flex space-x-3 pt-4">
             <button
               onClick={onClose}
-              className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded-lg transition-colors"
+              className="flex-1 ntg-btn-ghost py-3 px-4"
             >
               Close
             </button>
             {canEdit && onEdit && (
               <button
                 onClick={() => onEdit(event)}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition-colors"
+                className="flex-1 ntg-btn-ghost py-3 px-4 border-brand-ember/50 text-brand-ember"
               >
                 Edit Event
               </button>
@@ -217,7 +217,7 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               <button
                 onClick={handleDelete}
                 disabled={deleting}
-                className="flex items-center justify-center bg-red-600 hover:bg-red-700 text-white py-3 px-4 rounded-lg transition-colors disabled:opacity-50"
+                className="flex items-center justify-center ntg-btn-primary py-3 px-4 rounded-lg transition-colors disabled:opacity-50"
               >
                 <Trash2 size={16} className="mr-2" />
                 {deleting ? 'Deleting...' : 'Delete'}
