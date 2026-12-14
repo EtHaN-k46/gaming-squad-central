@@ -7,46 +7,46 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.3 (519615d)"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
       division_heads: {
         Row: {
-          created_at: string | null
-          created_by: string
+          created_at: string
+          created_by: string | null
           display_name: string
           division: string
           id: string
-          updated_at: string | null
+          updated_at: string
           user_id: string
         }
         Insert: {
-          created_at?: string | null
-          created_by: string
+          created_at?: string
+          created_by?: string | null
           display_name: string
           division: string
           id?: string
-          updated_at?: string | null
+          updated_at?: string
           user_id: string
         }
         Update: {
-          created_at?: string | null
-          created_by?: string
+          created_at?: string
+          created_by?: string | null
           display_name?: string
           division?: string
           id?: string
-          updated_at?: string | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
       }
       events: {
         Row: {
-          created_at: string | null
+          created_at: string
           created_by: string
           description: string | null
           division: string | null
@@ -57,10 +57,10 @@ export type Database = {
           is_recurring: boolean | null
           recurrence_day: number | null
           title: string
-          updated_at: string | null
+          updated_at: string
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string
           created_by: string
           description?: string | null
           division?: string | null
@@ -71,10 +71,10 @@ export type Database = {
           is_recurring?: boolean | null
           recurrence_day?: number | null
           title: string
-          updated_at?: string | null
+          updated_at?: string
         }
         Update: {
-          created_at?: string | null
+          created_at?: string
           created_by?: string
           description?: string | null
           division?: string | null
@@ -85,7 +85,7 @@ export type Database = {
           is_recurring?: boolean | null
           recurrence_day?: number | null
           title?: string
-          updated_at?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -93,90 +93,150 @@ export type Database = {
         Row: {
           avatar_url: string | null
           bio: string | null
-          created_at: string | null
+          created_at: string
           first_name: string | null
           id: string
-          is_division_head: boolean | null
           last_name: string | null
-          preferred_division: string | null
-          updated_at: string | null
+          updated_at: string
           username: string | null
+          vetting_status: Database["public"]["Enums"]["vetting_status"]
+          vetted_at: string | null
+          vetted_by: string | null
         }
         Insert: {
           avatar_url?: string | null
           bio?: string | null
-          created_at?: string | null
+          created_at?: string
           first_name?: string | null
           id: string
-          is_division_head?: boolean | null
           last_name?: string | null
-          preferred_division?: string | null
-          updated_at?: string | null
+          updated_at?: string
           username?: string | null
+          vetting_status?: Database["public"]["Enums"]["vetting_status"]
+          vetted_at?: string | null
+          vetted_by?: string | null
         }
         Update: {
           avatar_url?: string | null
           bio?: string | null
-          created_at?: string | null
+          created_at?: string
           first_name?: string | null
           id?: string
-          is_division_head?: boolean | null
           last_name?: string | null
-          preferred_division?: string | null
-          updated_at?: string | null
+          updated_at?: string
           username?: string | null
+          vetting_status?: Database["public"]["Enums"]["vetting_status"]
+          vetted_at?: string | null
+          vetted_by?: string | null
+        }
+        Relationships: []
+      }
+      divisions: {
+        Row: {
+          id: string
+          slug: string
+          display_name: string
+          color_hex: string
+          is_active: boolean
+          default_roster_size: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          slug: string
+          display_name: string
+          color_hex: string
+          is_active?: boolean
+          default_roster_size: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          slug?: string
+          display_name?: string
+          color_hex?: string
+          is_active?: boolean
+          default_roster_size?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      org_settings: {
+        Row: {
+          id: string
+          timezone: string
+          check_in_open_minutes: number
+          check_in_close_at_start: boolean
+          late_mark_start_minutes: number
+          late_mark_end_minutes: number
+          mia_default_at_event_end: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          timezone?: string
+          check_in_open_minutes?: number
+          check_in_close_at_start?: boolean
+          late_mark_start_minutes?: number
+          late_mark_end_minutes?: number
+          mia_default_at_event_end?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          timezone?: string
+          check_in_open_minutes?: number
+          check_in_close_at_start?: boolean
+          late_mark_start_minutes?: number
+          late_mark_end_minutes?: number
+          mia_default_at_event_end?: boolean
+          created_at?: string
         }
         Relationships: []
       }
       team_members: {
         Row: {
-          created_at: string | null
+          created_at: string
           created_by: string
-          custom_team_name: string | null
           discord: string | null
           division: string
           id: string
           instagram: string | null
-          is_captain: boolean | null
+          is_captain: boolean
           team_name: string
-          team_number: number | null
+          team_number: number
           twitch: string | null
           twitter: string | null
-          updated_at: string | null
           username: string
           youtube: string | null
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string
           created_by: string
-          custom_team_name?: string | null
           discord?: string | null
           division: string
           id?: string
           instagram?: string | null
-          is_captain?: boolean | null
-          team_name: string
-          team_number?: number | null
+          is_captain?: boolean
+          team_name?: string
+          team_number?: number
           twitch?: string | null
           twitter?: string | null
-          updated_at?: string | null
           username: string
           youtube?: string | null
         }
         Update: {
-          created_at?: string | null
+          created_at?: string
           created_by?: string
-          custom_team_name?: string | null
           discord?: string | null
           division?: string
           id?: string
           instagram?: string | null
-          is_captain?: boolean | null
+          is_captain?: boolean
           team_name?: string
-          team_number?: number | null
+          team_number?: number
           twitch?: string | null
           twitter?: string | null
-          updated_at?: string | null
           username?: string
           youtube?: string | null
         }
@@ -184,76 +244,132 @@ export type Database = {
       }
       team_settings: {
         Row: {
-          created_at: string | null
-          created_by: string
+          created_at: string
+          created_by: string | null
           division: string
           id: string
           team1_max_players: number | null
           team1_name: string | null
           team2_max_players: number | null
           team2_name: string | null
-          updated_at: string | null
+          updated_at: string
         }
         Insert: {
-          created_at?: string | null
-          created_by: string
+          created_at?: string
+          created_by?: string | null
           division: string
           id?: string
           team1_max_players?: number | null
           team1_name?: string | null
           team2_max_players?: number | null
           team2_name?: string | null
-          updated_at?: string | null
+          updated_at?: string
         }
         Update: {
-          created_at?: string | null
-          created_by?: string
+          created_at?: string
+          created_by?: string | null
           division?: string
           id?: string
           team1_max_players?: number | null
           team1_name?: string | null
           team2_max_players?: number | null
           team2_name?: string | null
-          updated_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      training_attendance: {
+        Row: {
+          checked_in_at: string
+          id: string
+          notes: string | null
+          session_id: string
+          user_id: string
+        }
+        Insert: {
+          checked_in_at?: string
+          id?: string
+          notes?: string | null
+          session_id: string
+          user_id: string
+        }
+        Update: {
+          checked_in_at?: string
+          id?: string
+          notes?: string | null
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_attendance_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "training_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      training_sessions: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string | null
+          division: string
+          id: string
+          is_active: boolean
+          session_date: string
+          session_time: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          description?: string | null
+          division: string
+          id?: string
+          is_active?: boolean
+          session_date: string
+          session_time: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          division?: string
+          id?: string
+          is_active?: boolean
+          session_date?: string
+          session_time?: string
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }
       user_roles: {
         Row: {
-          created_at: string | null
+          created_at: string
           division: string | null
           id: string
-          role: Database["public"]["Enums"]["app_role"]
+          role: string
           user_id: string
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string
           division?: string | null
           id?: string
-          role: Database["public"]["Enums"]["app_role"]
+          role?: string
           user_id: string
         }
         Update: {
-          created_at?: string | null
+          created_at?: string
           division?: string | null
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
+          role?: string
           user_id?: string
-        }
-        Relationships: []
-      }
-      users: {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
         }
         Relationships: []
       }
@@ -262,16 +378,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      has_role: {
-        Args: {
-          _user_id: string
-          _role: Database["public"]["Enums"]["app_role"]
-        }
-        Returns: boolean
-      }
+      [_ in never]: never
     }
     Enums: {
-      app_role: "admin" | "division_head" | "user"
+      vetting_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -398,8 +508,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      app_role: ["admin", "division_head", "user"],
-    },
+    Enums: {},
   },
 } as const
